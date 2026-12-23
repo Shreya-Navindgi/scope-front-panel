@@ -1,0 +1,5 @@
+graphify-out/cache/
+docs/graphify-out/
+build/
+__pycache__/
+*.pyc
