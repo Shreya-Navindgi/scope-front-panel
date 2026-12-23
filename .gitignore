@@ -3,3 +3,5 @@ docs/graphify-out/
 build/
 __pycache__/
 *.pyc
+# graphify working files
+graphify-out/.graphify_*

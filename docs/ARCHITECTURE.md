@@ -1,0 +1,318 @@
+# Architecture
+
+Phase 1 design for the real-time oscilloscope front panel and its CPU and memory monitor. Nothing is built yet: buffer sizes and data rates below are calculated, while CPU and Qt memory figures are estimates and are labelled that way.
+
+The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
+
+**In short**
+
+- Four threads matter: a signal generator, an acquisition worker, the GUI and Qt's render thread. The GUI never waits for signal processing.
+- Samples cross threads through lock-free ring buffers. Everything else crosses through a three-slot "latest value" buffer.
+- The app's own buffers take 16.9 MB. The whole system is budgeted at about 248 MB of 512 MB.
+- 2,000,000 samples/s come in. At most 192,000 points/s go to the GPU.
+
+## 1. Platforms
+
+| | Target | Development |
+|---|---|---|
+| CPU | 1 × Cortex-A8, 1 GHz | 6 cores (WSL2) |
+| RAM | 512 MB, shared with the OS | 7.6 GB |
+| Graphics | OpenGL ES 2.0 | WSLg, rendering through D3D12 on Intel graphics |
+| Display | 800 × 480, touch | Fixed 800 × 480 window |
+| Platform plugin | EGLFS: full screen, no window manager | xcb or wayland |
+| Software | Embedded Linux, Qt 6 | Ubuntu 24.04, Qt 6.8.3, Python 3.12, psutil 7.2.2 |
+
+Three facts shape the design:
+
+1. **One core.** Extra threads add no throughput. A thread is justified only if it keeps something else from being blocked.
+2. **Data far exceeds pixels.** The slowest timebase has 1,000,000 samples per channel for 800 pixel columns.
+3. **Memory growth is the failure we are testing for.** Buffers are allocated and written at start-up, so normal behaviour does not look like a leak.
+
+## 2. Components
+
+"Record" means the samples shown on one screen: 10 divisions × timebase × 1,000,000 samples/s.
+
+### 2.1 Front panel app (C++17 / QML)
+
+| Component | Input | Processing | Output |
+|---|---|---|---|
+| Signal generator | Generator settings, monotonic clock | Every 4,096 samples (4.096 ms), writes sine, square or noisy sine for both channels straight into the ring buffers. Adds the `--glitch` spike to channel 1 once per 1,000,000 samples | Sample blocks (float32 volts); dropped-block count |
+| Ring buffers (one per channel) | Sample blocks | Fixed 2,097,152-sample storage; tracks what is written and what is released | Contiguous read-only spans |
+| Acquisition | Samples, trigger settings, Run/Stop | Edge search with hysteresis, Auto timeout, record capture centred on the trigger | Record (positions in the ring, no copy); state; acquisitions count |
+| Decimator | One record per channel | Min/max per pixel column, or a direct copy for short records. O(n) in record length | Up to 1,600 points per channel, in volts |
+| Measurements | The same full-resolution record, at most 5 times per second | Vpp, Vrms and frequency. O(n), two passes | Values, or "not valid" (shown as `---`) |
+| Latest-frame hand-off | Decimated frame | Swaps one of three fixed slots; never waits | Newest complete frame |
+| Waveform item (custom `QQuickItem`) | Newest frame, V/div, trigger level | Converts volts to pixels, fills scene-graph geometry; draws graticule and trigger marker | Vertices for the GPU |
+| Settings model (C++) | QML controls, soak driver | Validates, applies 1-2-5 steps, bumps a revision number | Properties and signals for QML; settings snapshots for the workers |
+| QML UI | Settings, measurements, stats | Layout, touch controls, readouts. No signal processing | User changes to the settings model |
+| Frame counter | `QQuickWindow::frameSwapped` | Atomic increment | Frames since last read |
+| Stats publisher | Frame counter, acquisition counters, settings | Once per second, formats one line | stdout or status file; per-second log summary |
+| Soak driver (`--soak --seed`) | Seed | Seeded random setting change every 2–5 s | Changes to the settings model, each logged |
+| Leak injector (`--inject-leak`) | KB per minute | Allocates 4 KB blocks on schedule, writes to them, never frees | Deliberate memory growth |
+| Logger | Qt log messages, QML warnings | Adds timestamp, level and category | Log file |
+
+### 2.2 Resource monitor (Python + psutil)
+
+| Component | Input | Processing | Output |
+|---|---|---|---|
+| Attach / launch | `--pid`, `--name` or `-- command` | Finds or starts the app; verifies identity by PID **and** start time | Process handle, stats source |
+| Sampler | Monotonic clock, interval | Wakes at `t0 + k × interval`; never `now + interval` | Sample ticks; late and gap events |
+| OS counters | `/proc`, psutil | CPU % from time deltas; RSS, USS, PSS; thread names; system CPU and memory | One sample row, one row per thread |
+| Stats reader | App stats line | Parses JSON; checks the sequence number for stale data | fps, state, timebase |
+| CSV writer | Rows | Appends; flushes at least every 10 s | `samples.csv`, `threads.csv` |
+| Live view | Newest row, 60 s history | Redraws the console from a fixed-length queue | Current values and trend |
+| Report | CSV files after the run | Statistics, straight-line fit of USS after warm-up, plots | HTML report with PASS/FAIL |
+
+## 3. Threading model
+
+### 3.1 Threads
+
+| Thread | Work | Why it exists |
+|---|---|---|
+| `SignalGen` | Generates both channels, paced to real time | Stands in for acquisition hardware, which does not pause while the CPU is busy |
+| `Acquisition` (nice +5) | Trigger, decimation, measurements | Keeps long records off the GUI thread. Lower priority, so generation and drawing go first |
+| `scope-panel` (GUI) | QML, touch, settings, stats | Qt's main thread |
+| `QSGRenderThread` | Scene-graph drawing and vsync | Created by Qt; keeps the wait for vsync off the GUI thread |
+
+Trigger, decimation and measurement share one thread because they run in sequence on the same record. Splitting them would add context switches but no speed on one core. A single worker for everything would let a long record stall generation.
+
+Both workers are named through `QThread::setObjectName`, so the monitor can report CPU by thread name.
+
+The monitor is a separate process with a single thread.
+
+### 3.2 Which thread owns each object
+
+| Object | Owner | Access from other threads |
+|---|---|---|
+| Signal generator, sine and noise tables | `SignalGen` | None |
+| Ring buffers | Shared by rule: free space belongs to `SignalGen`, unreleased samples to `Acquisition` | Atomic indexes only |
+| Acquisition (trigger), decimator, measurements | `Acquisition` | None |
+| Latest-frame hand-off and other triple buffers | Shared by rule: one slot each for writer and reader, one in between | Atomic exchange only |
+| Settings model, soak driver, leak injector, stats publisher, QML UI | GUI | None; workers receive settings snapshots |
+| Waveform item | GUI | Render thread reads it during sync, while the GUI is blocked |
+| Scene-graph nodes and vertices | Render | None |
+| Frame counter | Shared by rule: one atomic. Render thread adds, GUI thread reads | Atomic only |
+| Logger | Shared by rule: protected by a mutex | Workers log only rare errors; their timings go through atomics |
+| All monitor components | Monitor's single thread | None |
+
+Shutdown order: stop `SignalGen`, wake and stop `Acquisition`, join both, then destroy the QML engine and the buffers.
+
+### 3.3 How data crosses threads
+
+| Data | From → to | Mechanism |
+|---|---|---|
+| Samples | `SignalGen` → `Acquisition` | Lock-free single-producer/single-consumer ring buffer, one per channel |
+| "Block ready" wake-up | `SignalGen` → `Acquisition` | Semaphore; carries no data |
+| Display frame | `Acquisition` → render thread | Triple buffer, read during sync |
+| Measurements | `Acquisition` → GUI | Triple buffer, read every 200 ms |
+| Settings | GUI → `SignalGen` and `Acquisition` | One triple buffer per worker |
+| Counters and timings | Workers, render thread → GUI | Single atomics |
+
+**Ring buffer**
+
+- **Size:** 2²¹ = 2,097,152 samples per channel. The longest record is 1,000,000 samples. A ring of 2²⁰ would leave 49 ms of slack; 2²¹ leaves 1.1 s.
+- **Why it is safe without locks:** the producer writes only free space, and the consumer releases samples only when finished. Records are read in place, with no 8 MB copy.
+- **Blocks** are 4,096 samples (4.096 ms). They divide the capacity exactly, so no block straddles the wrap point.
+- **Indexes** are free-running unsigned 32-bit counters. They wrap after 71.6 minutes, longer than a soak run, so a unit test must start them near the wrap.
+- **When full,** the block is dropped for both channels, which keeps them aligned, and it is counted. No record spans the break.
+- **Rejected:** a mutex (a low-priority holder could delay the producer); overwriting the oldest data (it could change while being read); queued signals carrying samples (memory allocation 244 times per second).
+
+**Triple buffer ("latest value")**
+
+- The writer owns one slot, the reader owns one, and an atomic exchange swaps the third. Neither waits. The reader always gets a complete value, and older ones are skipped, which is right for a display.
+- **Rejected:** a mutex with double buffering (on one core, the render thread could wait for a descheduled worker); queued signals (they pile up when the GUI is slow).
+
+### 3.4 GUI thread and render thread
+
+| GUI thread | Render thread |
+|---|---|
+| Touch events, QML bindings, animations | `updatePaintNode()`: takes the newest frame, fills vertices |
+| Settings model, soak driver, leak injector | Uploads geometry, issues draw calls |
+| Reads measurements, updates readouts | Swaps buffers, waits for vsync |
+| While running, requests each next frame | Emits `frameSwapped`, which increments the frame counter |
+| Once per second: stats line and log summary | |
+
+The GUI is blocked only during **sync**, while `updatePaintNode()` runs. That work is limited to converting at most 3,200 points from volts to pixels.
+
+The app requests the threaded render loop (`QSG_RENDER_LOOP=threaded`) and logs the loop in use, because Qt may pick another one for some drivers.
+
+## 4. Signal path
+
+### 4.1 Signal generator
+
+- Frequencies are 1-2-5 presets from 10 Hz to 100 kHz. Each has an even, whole number of samples per period, so sine peaks and square edges land exactly on samples and the phase never drifts.
+- Amplitude means peak: Vpp = 2 × amplitude.
+- Samples are float32. 16-bit integers would save 8 MB, but would need per-channel scaling to cover 10 mV signals and 30 V spikes.
+
+### 4.2 Trigger
+
+- The trigger point is at the screen centre.
+- While armed, **every** sample is checked. Hysteresis of 0.1 division stops noise from firing twice on one edge.
+- After a trigger, hold-off lasts for one record or 16.7 ms, whichever is longer. Records never overlap, so decimation never handles more than the 2,000,000 samples/s that arrive.
+- The 100 ms Auto timeout is counted as 100,000 samples, so it can be tested without a clock.
+- Changing the timebase or trigger drops any partial record and restarts the search.
+- Stop keeps the last complete frame on screen.
+
+### 4.3 Decimation
+
+- The plot is 800 × 400 px, giving 10 × 8 divisions of 80 × 50 px. Controls use the remaining 80 px strip, and readouts overlay the plot.
+- **More than 1,600 samples:** each of the 800 columns keeps its minimum and maximum. Every sample belongs to exactly one column, so a spike cannot be lost.
+- **1,600 samples or fewer:** every sample is drawn. At 10 µs/div that is 100 points.
+- Minimum and maximum are kept in the order they occurred and joined as one line, which avoids gaps at square-wave edges.
+- **Rejected:** taking every n-th sample and averaging (both hide glitches); LTTB (does not guarantee extremes).
+
+**Glitch limit.** Decimation never hides a captured spike, but it cannot show one that was not captured. At 10 µs/div the screen covers only 100 µs, so a once-per-second spike is rarely in view. Setting the trigger level between the signal peak and the spike, in Normal mode, captures it.
+
+### 4.4 Measurements
+
+Measurements use the full-resolution record, at most 5 times per second. Readouts show `---` when the record has fewer than two periods.
+
+| Source of error | Size | How it is avoided |
+|---|---|---|
+| Vrms over a partial period | Up to 3.6% | Calculate over whole periods |
+| Sine peak falls between samples, at 10 samples per period | Vpp up to 4.9% low | Preset frequencies place samples on the peaks |
+| Square edge falls between samples | Up to 2% over a 50-sample period | Preset frequencies place edges on samples |
+
+**Accuracy limit.** The ±1% design goal applies to clean sine and square signals at the preset frequencies. Arbitrary high frequencies would need interpolation, which this design does not include.
+
+## 5. Display and reporting
+
+### 5.1 Rendering
+
+- A custom `QQuickItem` draws one line strip per channel with scene-graph geometry. Lines are 1 px wide because wider ones are optional in OpenGL ES 2.0.
+- V/div changes still work in Stop, because frames hold volts and not pixels.
+- The app uses one window with in-scene popups, since EGLFS supports one full-screen window.
+- **Rejected:** `QQuickPaintedItem`, which would paint on the CPU and upload a 1.28 MB texture per frame (77 MB/s at 60 fps), against at most 1.5 MB/s of vertices.
+
+### 5.2 What "frames per second" means
+
+Qt draws only when something changes, so a 10 Hz signal would show about 10 fps even on a healthy display. While running, the app therefore requests one frame per vsync.
+
+| Value | Meaning |
+|---|---|
+| fps | `frameSwapped` count ÷ measured time. Expected near 60 in Run at every timebase; a dip means the display was late |
+| acquisitions/s | How often the displayed data changed |
+| fps when stopped | About 0, because no frames are requested |
+| `live` | True if the app ran at ≤ 2 ms/div for the whole second. The ≥ 30 fps target applies to these seconds |
+
+The cost is some CPU spent redrawing unchanged data. If the target cannot sustain 60 fps, the fallback is 30 Hz, which leaves no margin against the 30 fps target.
+
+### 5.3 Fixed vertex count
+
+Each channel always uses 1,600 vertices, and short records repeat their last point. Qt 6.8 reallocates geometry when its vertex count changes, so a constant count keeps memory fixed.
+
+### 5.4 Stats for the monitor
+
+- **Monitor launches the app:** one JSON line per second on stdout. No ports or clean-up.
+- **Monitor attaches to a running app:** stdout is not reachable, so the app replaces a one-line status file in memory-backed storage. It never grows.
+- Lines carry a sequence number, so stale data is recorded as missing.
+- If the stdout pipe is full, the line is dropped. A stalled monitor must never block the GUI.
+- **Rejected:** a local socket, which adds connection handling for one line per second.
+
+### 5.5 Monitor
+
+- Samples are due at `t0 + k × interval` on a monotonic clock, so delays do not accumulate. Missed samples are recorded as gaps, never made up in a burst.
+- **100% CPU means one core.** Linux counts CPU time in 10 ms ticks, so a 1-second sample resolves 1% and a 100 ms sample only 10%.
+- The leak verdict uses USS, because RSS includes shared library pages.
+- Live-view history is capped at 60 s, which keeps the monitor's own memory bounded.
+- **Rejected for now:** C++. Python is quicker to test and analyse with. On the target, a small `/proc` reader will collect the same numbers.
+
+## 6. Memory budget
+
+**App-owned buffers** (all allocated and written at start-up, so they do not appear as growth later):
+
+| Buffer | Calculation | Bytes |
+|---|---|---:|
+| Ring buffers | 2 channels × 2,097,152 samples × 4 | 16,777,216 |
+| Display frames | 3 slots × (2 × 1,600 points × 4 + 64 header) | 38,592 |
+| Waveform vertices | 3 copies (CPU, staging, GPU) × 2 × 1,600 × 8 | 76,800 |
+| Graticule and marker | Allowance | 4,096 |
+| Sine table | 4,097 × 4 | 16,388 |
+| Noise table | 65,536 × 4 | 262,144 |
+| Measurements | 3 slots × 64 | 192 |
+| Settings snapshots | 2 readers × 3 slots × 128 | 768 |
+| Log and stats buffers | Allowance | 8,192 |
+| Worker stacks | 2 × 256 KB | 524,288 |
+| **Total** | | **17,708,676 (16.9 MB)** |
+
+The three vertex copies are an assumption about Qt's internals.
+
+**Whole system against 512 MB** (1 MB = 1,048,576 bytes):
+
+| Item | Basis | MB |
+|---|---|---:|
+| App-owned buffers | Calculated above | 16.9 |
+| Framebuffers | 3 × 800 × 480 × 4, plus 800 × 480 × 4 depth/stencil | 5.9 |
+| Qt libraries, QML engine, fonts, GL driver | *Estimate, measured in Phase 2* | 120 |
+| Linux and other services | *Estimate* | 100 |
+| Native monitor collector | *Estimate* | 5 |
+| **Total** | **48% of 512 MB** | **247.7** |
+| **Free** | | **264.3** |
+
+If the Qt estimate is wrong by a factor of two, the total is 367.7 MB (72%), which still fits. The buffers we control are 3.3% of RAM, so Qt is the item to measure first.
+
+## 7. Data rates
+
+**In:** 2 channels × 1,000,000 = **2,000,000 samples/s** (8 MB/s) at every timebase.
+
+**Out:** acquisitions per second are at most min(60, 1,000,000 ÷ N), where N is samples per channel in a record.
+
+| Timebase | N | Max acq/s | Points per channel | Distinct points/s | Vertices uploaded/s |
+|---|---:|---:|---:|---:|---:|
+| **10 µs/div (fastest)** | 100 | 60 | 100 | **12,000** | **192,000** (1.5 MB/s) |
+| 200 µs/div | 2,000 | 60 | 1,600 | 192,000 | 192,000 |
+| 1 ms/div | 10,000 | 60 | 1,600 | 192,000 | 192,000 |
+| 2 ms/div | 20,000 | 50 | 1,600 | 160,000 | 160,000 |
+| 10 ms/div | 100,000 | 10 | 1,600 | 32,000 | 32,000 |
+| **100 ms/div (slowest)** | 1,000,000 | 1 | 1,600 | **3,200** | **3,200** (0.03 MB/s) |
+
+Points/s cover both channels. "Uploaded" exceeds "distinct" at fast timebases because geometry is padded to 1,600 vertices (section 5.3). The GPU also *redraws* 3,200 vertices per frame, or 192,000/s at 60 fps, from buffers it already holds.
+
+At the slowest timebase, decimation reduces 1,000,000 samples to 1,600 points per channel (625:1).
+
+**Estimated CPU on the target** (assumed cycle counts, not measurements):
+
+| Work | Assumption | Share of 1 GHz |
+|---|---|---:|
+| Generation | 2 MS/s × 30 cycles, noise on | 6% |
+| Trigger search | 1 MS/s × 8 cycles | 1% |
+| Decimation, worst case | 2 MS/s × 10 cycles | 2% |
+| Measurements, worst case | 2 MS/s × 30 cycles | 6% |
+| Thread wake-ups | About 490/s × 20 µs | 1% |
+| GUI and rendering | 60 fps × 5 ms | 30% |
+| Readouts, stats, logging | Allowance | 2% |
+| **Total** | | **48%** |
+
+Rendering dominates and is the least certain: at 10 ms per frame the total becomes 78%. Phase 4's single-core run gives a relative check, not proof, because a PC core is far faster than a Cortex-A8.
+
+## 8. Changes from the reference architecture
+
+| Change | Reason |
+|---|---|
+| Settings cross threads through a triple buffer | The reference shows the arrow but no mechanism; workers need consistent snapshots |
+| The frame counter listens to the window, not the waveform item | `frameSwapped` counts frames actually shown |
+| Measurements run at most 5 times per second | Readouts cannot update faster |
+| Frames are requested continuously in Run | Makes fps a measure of display health |
+
+## 9. Assumptions
+
+- Qt, its libraries and the GL driver use about 120 MB; Linux and services about 100 MB. Phase 2 measures the first.
+- Qt keeps up to three copies of the waveform vertices.
+- `QQuickWindow::update()` forces a redraw without uploading unchanged geometry. Phase 2 tests this first; the fallback is to re-upload every frame, at most 1.5 MB/s.
+- Development can request an OpenGL ES 2.0 context under WSLg. Phase 2 checks this.
+- The component format (input / processing / output) follows the task text, because the prep files it refers to were not supplied.
+
+## 10. Limitations
+
+- **Target CPU use is unproven.** The estimate depends mostly on rendering cost, and a PC core is far faster than a Cortex-A8.
+- **WSLg is not the target.** Its GPU differs, frame pacing may be irregular, and EGLFS is not exercised. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
+- **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
+- **Signals between records are not shown.** Only captured records reach the screen.
+- **A small leak can hide at first** in memory the process already holds. Phase 3 checks measured growth against the injected rate before the 1-hour runs.
+
+## 11. Open questions for Session 1
+
+The design uses the default for each unless the reviewers prefer otherwise.
+
+1. **Preset frequencies, or any frequency?** Default: 1-2-5 presets, which make ±1% achievable for every clean signal. Any frequency from 10 Hz to 100 kHz would need interpolated peaks and edges.
+2. **May the fastest-timebase glitch screenshot trigger on the spike?** Default: yes. Otherwise the spike is rarely in view.

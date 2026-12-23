@@ -10,5 +10,59 @@
     "seen": 1798038654.8734372,
     "ast_hash": "fec02c2d0dbeddbe686bf3ed06db33d7",
     "semantic_hash": "fec02c2d0dbeddbe686bf3ed06db33d7"
+  },
+  ".claude/settings.json": {
+    "mtime": 1798037523.1370454,
+    "seen": 1798048822.9679532,
+    "ast_hash": "181f038773d58584f1d06f06dea43a28",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase1-architecture-design/.openspec.yaml": {
+    "mtime": 1798039797.4231074,
+    "seen": 1798048822.9679577,
+    "ast_hash": "bdc83d40f8cdea38001d37242bf8ce29",
+    "semantic_hash": ""
+  },
+  "openspec/config.yaml": {
+    "mtime": 1798037489.2124329,
+    "seen": 1798048822.96796,
+    "ast_hash": "500a0a16229f8fd0848dc7cff85d21e9",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1798037522.862002,
+    "seen": 1798048822.9679701,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1798048541.314068,
+    "seen": 1798048822.9679713,
+    "ast_hash": "b84f31cf7c9ace2b3584bd066ab652c2",
+    "semantic_hash": ""
+  },
+  "docs/DIAGRAMS.md": {
+    "mtime": 1798048541.3299904,
+    "seen": 1798048822.967972,
+    "ast_hash": "207aa95a3c9ff880f8eca12a4427ce66",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase1-architecture-design/design.md": {
+    "mtime": 1798048541.2402682,
+    "seen": 1798048822.9679728,
+    "ast_hash": "9fdf493ce3024ae46d7c4e429bd7b688",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase1-architecture-design/proposal.md": {
+    "mtime": 1798048215.644143,
+    "seen": 1798048822.9679737,
+    "ast_hash": "6ee30c5f6e12161de7bf77a6bd954b63",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase1-architecture-design/tasks.md": {
+    "mtime": 1798048559.2108743,
+    "seen": 1798048822.9679742,
+    "ast_hash": "069b67495864d368728d345b86ca9828",
+    "semantic_hash": ""
   }
 }
