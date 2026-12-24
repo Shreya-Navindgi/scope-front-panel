@@ -1,0 +1,70 @@
+2026-12-24T08:13:20.953Z INFO    command: /home/shreya_navindgi/build/monitor-venv/bin/python3.12 /home/shreya_navindgi/build/monitor-venv/bin/monitor --duration 10m --interval 1s --warmup 2m --out runs/trial-10min/ -- env GALLIUM_DRIVER=d3d12 /home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50
+2026-12-24T08:13:20.954Z INFO    configuration: duration_s: 600 | interval_s: 1 | warmup_s: 120 | leak_threshold_kb_min: 20
+2026-12-24T08:13:20.955Z INFO    cost per sample: O(threads + mapped pages) in time; the monitor's memory is O(1) in the run length
+2026-12-24T08:13:20.959Z INFO    launched PID 87264 | stats: stdout
+2026-12-24T08:13:31.402Z INFO    flushed in 2.9 ms: 10 samples, 0 late, 0 missed
+2026-12-24T08:13:31.446Z INFO    target: PID 87264 | command: /home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50 | Qt: 6.8.3
+2026-12-24T08:13:40.402Z INFO    flushed in 2.3 ms: 19 samples, 0 late, 0 missed
+2026-12-24T08:13:50.400Z INFO    flushed in 2.3 ms: 29 samples, 0 late, 0 missed
+2026-12-24T08:14:00.805Z INFO    flushed in 6.1 ms: 38 samples, 0 late, 0 missed
+2026-12-24T08:14:10.796Z INFO    flushed in 2.1 ms: 48 samples, 0 late, 0 missed
+2026-12-24T08:14:20.803Z INFO    flushed in 7.4 ms: 58 samples, 0 late, 0 missed
+2026-12-24T08:14:29.797Z INFO    flushed in 1.7 ms: 67 samples, 0 late, 0 missed
+2026-12-24T08:14:40.208Z INFO    flushed in 2.0 ms: 76 samples, 0 late, 0 missed
+2026-12-24T08:14:49.209Z INFO    flushed in 2.4 ms: 85 samples, 0 late, 0 missed
+2026-12-24T08:14:59.208Z INFO    flushed in 1.9 ms: 95 samples, 0 late, 0 missed
+2026-12-24T08:15:10.584Z INFO    flushed in 1.9 ms: 105 samples, 0 late, 0 missed
+2026-12-24T08:15:20.585Z INFO    flushed in 2.8 ms: 115 samples, 0 late, 0 missed
+2026-12-24T08:15:29.584Z INFO    flushed in 1.9 ms: 124 samples, 0 late, 0 missed
+2026-12-24T08:15:41.016Z INFO    flushed in 7.0 ms: 134 samples, 0 late, 0 missed
+2026-12-24T08:15:50.011Z INFO    flushed in 2.8 ms: 143 samples, 0 late, 0 missed
+2026-12-24T08:15:59.028Z INFO    flushed in 22.9 ms: 152 samples, 0 late, 0 missed
+2026-12-24T08:16:08.009Z INFO    flushed in 3.2 ms: 161 samples, 0 late, 0 missed
+2026-12-24T08:16:19.416Z INFO    flushed in 2.2 ms: 171 samples, 0 late, 0 missed
+2026-12-24T08:16:28.419Z INFO    flushed in 3.6 ms: 180 samples, 0 late, 0 missed
+2026-12-24T08:16:37.415Z INFO    flushed in 1.8 ms: 189 samples, 0 late, 0 missed
+2026-12-24T08:16:46.426Z INFO    flushed in 6.2 ms: 198 samples, 0 late, 0 missed
+2026-12-24T08:16:57.793Z INFO    flushed in 1.9 ms: 208 samples, 0 late, 0 missed
+2026-12-24T08:17:06.796Z INFO    flushed in 3.0 ms: 217 samples, 0 late, 0 missed
+2026-12-24T08:17:16.792Z INFO    flushed in 1.6 ms: 227 samples, 0 late, 0 missed
+2026-12-24T08:17:27.156Z INFO    flushed in 1.9 ms: 236 samples, 0 late, 0 missed
+2026-12-24T08:17:37.156Z INFO    flushed in 2.0 ms: 246 samples, 0 late, 0 missed
+2026-12-24T08:17:47.155Z INFO    flushed in 1.9 ms: 256 samples, 0 late, 0 missed
+2026-12-24T08:17:57.557Z INFO    flushed in 3.0 ms: 265 samples, 0 late, 0 missed
+2026-12-24T08:18:07.555Z INFO    flushed in 2.0 ms: 275 samples, 0 late, 0 missed
+2026-12-24T08:18:16.556Z INFO    flushed in 1.7 ms: 284 samples, 0 late, 0 missed
+2026-12-24T08:18:26.558Z INFO    flushed in 3.5 ms: 294 samples, 0 late, 0 missed
+2026-12-24T08:18:37.930Z INFO    flushed in 1.9 ms: 304 samples, 0 late, 0 missed
+2026-12-24T08:18:46.930Z INFO    flushed in 1.9 ms: 313 samples, 0 late, 0 missed
+2026-12-24T08:18:56.936Z INFO    flushed in 5.7 ms: 323 samples, 0 late, 0 missed
+2026-12-24T08:19:08.289Z INFO    flushed in 1.7 ms: 333 samples, 0 late, 0 missed
+2026-12-24T08:19:17.293Z INFO    flushed in 3.2 ms: 342 samples, 0 late, 0 missed
+2026-12-24T08:19:27.293Z INFO    flushed in 3.3 ms: 352 samples, 0 late, 0 missed
+2026-12-24T08:19:38.662Z INFO    flushed in 1.9 ms: 362 samples, 0 late, 0 missed
+2026-12-24T08:19:47.668Z INFO    flushed in 2.9 ms: 371 samples, 0 late, 0 missed
+2026-12-24T08:19:57.662Z INFO    flushed in 1.7 ms: 381 samples, 0 late, 0 missed
+2026-12-24T08:20:06.664Z INFO    flushed in 1.9 ms: 390 samples, 0 late, 0 missed
+2026-12-24T08:20:17.992Z INFO    flushed in 2.1 ms: 400 samples, 0 late, 0 missed
+2026-12-24T08:20:26.993Z INFO    flushed in 2.2 ms: 409 samples, 0 late, 0 missed
+2026-12-24T08:20:36.993Z INFO    flushed in 1.9 ms: 419 samples, 0 late, 0 missed
+2026-12-24T08:20:48.334Z INFO    flushed in 2.5 ms: 429 samples, 0 late, 0 missed
+2026-12-24T08:20:58.334Z INFO    flushed in 3.2 ms: 439 samples, 0 late, 0 missed
+2026-12-24T08:21:08.332Z INFO    flushed in 2.0 ms: 449 samples, 0 late, 0 missed
+2026-12-24T08:21:18.682Z INFO    flushed in 2.9 ms: 458 samples, 0 late, 0 missed
+2026-12-24T08:21:27.680Z INFO    flushed in 2.4 ms: 467 samples, 0 late, 0 missed
+2026-12-24T08:21:37.680Z INFO    flushed in 3.5 ms: 477 samples, 0 late, 0 missed
+2026-12-24T08:21:47.678Z INFO    flushed in 2.1 ms: 487 samples, 0 late, 0 missed
+2026-12-24T08:21:57.935Z INFO    flushed in 2.9 ms: 496 samples, 0 late, 0 missed
+2026-12-24T08:22:07.936Z INFO    flushed in 3.7 ms: 506 samples, 0 late, 0 missed
+2026-12-24T08:22:17.935Z INFO    flushed in 2.1 ms: 516 samples, 0 late, 0 missed
+2026-12-24T08:22:29.108Z INFO    flushed in 2.3 ms: 526 samples, 0 late, 0 missed
+2026-12-24T08:22:39.112Z INFO    flushed in 4.6 ms: 536 samples, 0 late, 0 missed
+2026-12-24T08:22:49.111Z INFO    flushed in 3.3 ms: 546 samples, 0 late, 0 missed
+2026-12-24T08:23:00.315Z INFO    flushed in 2.8 ms: 556 samples, 0 late, 0 missed
+2026-12-24T08:23:10.313Z INFO    flushed in 2.1 ms: 566 samples, 0 late, 0 missed
+2026-12-24T08:23:20.314Z INFO    flushed in 3.2 ms: 576 samples, 0 late, 0 missed
+2026-12-24T08:23:29.315Z INFO    flushed in 3.7 ms: 585 samples, 0 late, 0 missed
+2026-12-24T08:23:40.395Z INFO    flushed in 2.2 ms: 595 samples, 0 late, 0 missed
+2026-12-24T08:23:46.582Z INFO    Planned duration reached; app stopped by the monitor
+2026-12-24T08:23:46.608Z INFO    sampling done: 600 samples, 0 late, 0 missed | own CPU 0.36% of one core, own memory 14.4 MB, peak 14.4 MB
+2026-12-24T08:23:47.966Z INFO    report written: FAIL, USS +244.8 KB/min (limit 20), 600 samples

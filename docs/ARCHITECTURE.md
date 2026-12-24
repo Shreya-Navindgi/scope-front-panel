@@ -1,6 +1,6 @@
 # Architecture
 
-Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings, the stats output, the soak and leak test modes, the logger and the application are built and tested. The monitor is not. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
+Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings, the stats output, the soak and leak test modes, the logger, the application and the monitor are built and tested. The 1-hour runs have not been done yet. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
 
 The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
 
@@ -55,12 +55,12 @@ Three facts shape the design:
 
 | Component | Input | Processing | Output |
 |---|---|---|---|
-| Attach / launch | `--pid`, `--name` or `-- command` | Finds or starts the app; verifies identity by PID **and** start time | Process handle, stats source |
+| Attach / launch | `--pid`, `--name` or `-- command` | Finds or starts the app; verifies identity by PID **and** start time; stops an app that it started | Process handle, stats source, exit code or signal |
 | Sampler | Monotonic clock, interval | Wakes at `t0 + k × interval`; never `now + interval` | Sample ticks; late and gap events |
-| OS counters | `/proc`, psutil | CPU % from time deltas; RSS, USS, PSS; thread names; system CPU and memory | One sample row, one row per thread |
-| Stats reader | App stats line | Parses JSON; checks the sequence number for stale data | fps, state, timebase |
+| OS counters | `/proc`, psutil | CPU % from time deltas; RSS, USS, PSS, private dirty; thread names; open files; system CPU and memory | One sample row, one row per thread |
+| Stats reader | App stats line | Parses JSON; blank if the sequence number has not changed for 2.5 s | fps, live, state, timebase |
 | CSV writer | Rows | Appends; flushes at least every 10 s | `samples.csv`, `threads.csv` |
-| Live view | Newest row, 60 s history | Redraws the console from a fixed-length queue | Current values and trend |
+| Live view | Newest row, 60 s history | Redraws the console from a fixed-length queue; skipped if output is not a terminal | Current values and trend |
 | Report | CSV files after the run | Statistics, straight-line fit of USS after warm-up, plots | HTML report with PASS/FAIL |
 
 ## 3. Threading model
@@ -221,11 +221,13 @@ Each channel always uses 1,600 vertices, and short records repeat their last poi
 
 ### 5.6 Monitor
 
-- Samples are due at `t0 + k × interval` on a monotonic clock, so delays do not accumulate. Missed samples are recorded as gaps, never made up in a burst.
+- Samples are due at `t0 + k × interval` on a monotonic clock, so delays do not accumulate. A sample more than 10% of an interval late is marked. Missed samples are recorded as gaps, never made up in a burst.
+- **One wait for everything:** the single thread sleeps until the next deadline, output from the app, its exit, or a signal, whichever comes first. It needs no polling and no locks.
+- **Target values come straight from `/proc`.** One read of `smaps_rollup` gives RSS, PSS, USS and private dirty memory from the same moment. psutil finds processes and supplies system values. The same files are available [on the target](DEPLOYMENT.md#collecting-the-monitors-numbers-on-the-target).
 - **100% CPU means one core.** Linux counts CPU time in 10 ms ticks, so a 1-second sample resolves 1% and a 100 ms sample only 10%.
-- The leak verdict uses USS, because RSS includes shared library pages.
+- The leak verdict uses USS, because RSS includes shared library pages. The growth rate is the slope of a least-squares line through all samples after warm-up. Less than 2 minutes of data gives no verdict.
 - **USS can jump without any allocation.** When another process loads the same libraries, their pages stop being unique to the app and leave USS; they return when it exits. One extra Qt test program moved 5 MB this way. No second Qt program may start or stop during a leak run, and the private dirty part of USS, which holds the leaked pages, is the cross-check.
-- Live-view history is capped at 60 s, which keeps the monitor's own memory bounded.
+- Live-view history is capped at 60 s, and matplotlib is loaded only after sampling, which keeps the monitor's own memory small and constant.
 - **Rejected for now:** C++. Python is quicker to test and analyse with. On the target, a small `/proc` reader will collect the same numbers.
 
 ## 6. Memory budget
@@ -324,8 +326,16 @@ Two earlier assumptions have been checked on the development PC:
 - **WSLg is not the target.** Its GPU differs, and EGLFS is not exercised. Frame pacing depends on the platform plugin: with `wayland`, the default here, the panel runs at 60 fps, but `xcb` does not wait for vsync and runs at 70 to 130 fps. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
-- **A small leak needs a long run.** The app's own memory moves in steps of up to about 200 KB while settings change, as much as 50 KB/min leaks in 4 minutes. With `--soak --seed 42`, USS after the first minute grew by 52 KB/min with a 50 KB/min leak and by −6 KB/min without one, over 8 minutes on the PC. Over 3 minutes the same leak measured only 30 KB/min, because one step fell near the end.
-- **The wall clock is unreliable under WSL2.** It jumped ahead by 20 s in 8 minutes. The app times everything on the monotonic clock, but log timestamps are wall-clock times, so intervals between them can look too long. The monitor must also measure on the monotonic clock.
+- **A small leak needs a long run.** The app's own memory moves in steps while settings change, and a straight-line fit cannot tell a step from growth. Most are below 200 KB.
+- **One step is much larger and its cause is open.** With `--soak --seed 42`, memory grew by 1.6 MB within a second at 8:26, right after the change to 10 µs/div, with and without an injected leak. It is `malloc` memory of one of the app's threads. Runs of 9 to 10 minutes therefore gave FAIL in both cases:
+
+  | Run after 2 min of warm-up | Measured growth | Without the step |
+  |---|---:|---:|
+  | 10 min, leak of 50 KB/min ([trial](../runs/trial-10min/)) | +245 KB/min | +53.5 KB/min |
+  | 9 min, no leak | +115 KB/min | −1.5 KB/min |
+
+  If it happens only once, it adds about 10 KB/min to a 1-hour run with 5 minutes of warm-up. Whether it repeats is a question for those runs.
+- **The wall clock is unreliable under WSL2.** It jumped ahead by 20 s in 8 minutes. The app times everything on the monotonic clock, but log timestamps are wall-clock times, so intervals between them can look too long. The monitor also measures on the monotonic clock and gives both times in its CSV file.
 
 ## 11. Settled choices
 

@@ -1,0 +1,36 @@
+{
+  "config": {
+    "duration_s": 600.0,
+    "interval_s": 1.0,
+    "warmup_s": 120.0,
+    "leak_threshold_kb_min": 20
+  },
+  "started": "2026-12-24T08:13:20.961Z",
+  "pid": 87264,
+  "end": {
+    "reason": "duration reached",
+    "exit_code": null,
+    "signal": null,
+    "by_itself": false,
+    "text": "Planned duration reached; app stopped by the monitor"
+  },
+  "samples": 600,
+  "late": 0,
+  "missed": 0,
+  "events": [
+    {
+      "t_s": 600.005,
+      "timestamp": "2026-12-24T08:23:46.584Z",
+      "kind": "end",
+      "text": "Planned duration reached; app stopped by the monitor"
+    }
+  ],
+  "events_not_listed": 0,
+  "own": {
+    "cpu_pct": 0.357,
+    "uss_start_kb": 14480,
+    "uss_end_kb": 14716,
+    "uss_peak_kb": 14716
+  },
+  "target_command": "/home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50"
+}

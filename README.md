@@ -2,10 +2,12 @@
 
 A real-time front panel for a simulated 2-channel oscilloscope, designed for a single-core ARM Cortex-A8 with 512 MB of RAM, and a tool that monitors its CPU and memory use.
 
-**Status:** the front panel runs, with live waveforms, controls, measurements, a once-per-second stats line, a log file, and soak and leak test modes. The monitor comes next.
+**Status:** the front panel runs, with live waveforms, controls, measurements, a once-per-second stats line, a log file, and soak and leak test modes. The monitor records CPU, memory and frame rate for up to an hour and reports whether memory grows. The 1-hour test runs come next.
 
 - [Architecture](docs/ARCHITECTURE.md): components, threads, memory budget and data rates
 - [Diagrams](docs/DIAGRAMS.md)
+- [Deployment](docs/DEPLOYMENT.md): collecting the monitor's numbers on the target
+- [Trial run](runs/trial-10min/): 10 minutes with a leak injected on purpose
 
 ![The panel at 10 µs/div, triggered on a one-sample glitch](docs/screenshots/fastest-10us-glitch.png)
 
@@ -20,11 +22,12 @@ The same glitch at the slowest timebase, one sample in 1,000,000: [100 ms/div](d
 - CMake 3.21 or later, and Ninja
 - Qt 6.8 or later within Qt 6 (developed with 6.8.3), including Qt Quick
 - OpenGL development files and an OpenGL driver
+- For the monitor: Python 3.12 or later, and Linux 5.4 or later
 
 On Ubuntu:
 
 ```bash
-sudo apt install build-essential cmake ninja-build libgl1-mesa-dev
+sudo apt install build-essential cmake ninja-build libgl1-mesa-dev python3-venv
 ```
 
 Install Qt 6.8.3 for desktop GCC with the [Qt online installer](https://www.qt.io/download-qt-installer). The build looks for it in `~/Qt/6.8.3/gcc_64`.
@@ -97,7 +100,7 @@ The same, with a leak of 50 KB per minute (1 KB = 1,024 bytes):
 GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50
 ```
 
-A leak this small only stands out after about 8 minutes, because the panel's own memory use also moves by up to 200 KB. Do not start or stop other Qt programs during such a run ([why](docs/ARCHITECTURE.md#56-monitor)).
+A leak this small needs a run of well over 8 minutes, because the panel's own memory also moves in steps: usually up to 200 KB, and once 1.6 MB. The monitor's report names the largest step. Do not start or stop other Qt programs during such a run ([why](docs/ARCHITECTURE.md#56-monitor)).
 
 ### Stats line
 
@@ -133,6 +136,90 @@ grep scope.soak logs/scope-panel.log      # changes made by the soak mode
 grep scope.memory logs/scope-panel.log    # memory use
 grep -E ' (WARN|ERROR)' logs/scope-panel.log
 ```
+
+## Monitor
+
+### Install
+
+From the repository folder. The virtual environment goes outside the repository, like the build:
+
+```bash
+python3 -m venv ~/build/monitor-venv
+source ~/build/monitor-venv/bin/activate
+pip install -r monitor/requirements.txt
+pip install -e monitor
+```
+
+Then run `monitor`, or `python -m monitor`, in a terminal where the environment is active.
+
+### Run
+
+Start the panel under the monitor. This is the trial run in [runs/trial-10min](runs/trial-10min/), with a leak on purpose, so the expected result is FAIL:
+
+```bash
+monitor --duration 10m --interval 1s --warmup 2m --out runs/my-trial/ -- \
+    env GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50
+```
+
+Or attach to a panel that is already running. Its frame rate is then read from a file:
+
+```bash
+GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --stats file=/dev/shm/scope-panel.json
+monitor --name scope-panel --stats-file /dev/shm/scope-panel.json --duration 10m
+```
+
+The run ends after the duration, on Ctrl+C, or when the panel exits. A panel that the monitor started is stopped at the end; one it attached to keeps running.
+
+| Option | Meaning |
+|---|---|
+| `--pid <PID>`, `--name <NAME>`, `-- <COMMAND>` | What to monitor. Give exactly one |
+| `--stats-file <PATH>` | The panel's status file, when attached |
+| `--duration <TIME>` | At most `60m` (default) |
+| `--interval <TIME>` | `100ms` to `10s` (default `1s`) |
+| `--warmup <TIME>` | Left out of the leak check (default `5m`) |
+| `--leak-threshold <KB/MIN>` | Faster memory growth is a FAIL (default 20) |
+| `--out <DIR>` | Folder for the results (default `runs/<date and time>`). A folder with a run in it is refused |
+| `--log <FILE>` | Log file (default `monitor.log` in the results folder) |
+| `--no-live` | No live view |
+
+Use `1s` for long runs. The panel reports its frame rate once per second, so longer intervals miss some values, and much shorter ones add load.
+
+The exit code is 0 for a complete or interrupted run, whatever the leak verdict, 3 if the panel ended by itself, 1 if something failed, and 2 for wrong options.
+
+### Results
+
+| File | Content |
+|---|---|
+| `report.html`, `charts.png` | PASS or FAIL, charts, statistics, events, and the monitor's own CPU and memory |
+| `samples.csv` | One row per sample |
+| `threads.csv` | CPU per thread and sample |
+| `monitor.log` | Configuration, target, late and missed samples, flush times |
+| `app-stderr.log` | Error output of the panel, if the monitor started it |
+| `command.txt`, `machine.txt` | The exact command, and the computer it ran on |
+| `run.json` | Settings, events and end of the run, for the report |
+
+In `samples.csv`:
+
+- 100% `proc_cpu_pct` is one core, so a process with several threads can exceed it. 100% `sys_cpu_pct` is all cores.
+- 1 MB is 1,048,576 bytes.
+- The `app_...` columns and `timebase_s_div` are empty if the panel sent nothing new for 2.5 seconds. CPU is empty in the first sample.
+- `late_ms` is how long after its due time the sample was taken.
+
+To create the report again from the files, for example if the monitor was killed:
+
+```bash
+python -m monitor.report runs/my-trial
+```
+
+### Run the monitor's tests
+
+```bash
+pytest tests/monitor
+```
+
+They take about half a minute. They cover the schedule with a simulated clock (an hour without drift, late samples, gaps), CPU calculation, stats lines and stale data, the growth fit without the warm-up, option limits, and short real runs that end, crash, stall or are interrupted.
+
+## Panel tests in detail
 
 ### Check the lock-free code for data races
 

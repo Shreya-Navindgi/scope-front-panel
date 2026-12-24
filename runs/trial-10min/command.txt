@@ -1,0 +1,1 @@
+/home/shreya_navindgi/build/monitor-venv/bin/python3.12 /home/shreya_navindgi/build/monitor-venv/bin/monitor --duration 10m --interval 1s --warmup 2m --out runs/trial-10min/ -- env GALLIUM_DRIVER=d3d12 /home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50

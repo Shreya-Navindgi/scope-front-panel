@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scope-monitor"
+version = "0.1.0"
+description = "CPU and memory monitor for the oscilloscope front panel"
+requires-python = ">=3.12"
+dependencies = ["psutil==7.2.2", "matplotlib==3.11.2"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+monitor = "monitor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["monitor"]

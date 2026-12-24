@@ -1,0 +1,11 @@
+libEGL warning: failed to get driver name for fd -1
+
+libEGL warning: MESA-LOADER: failed to retrieve device information
+
+libEGL warning: failed to get driver name for fd -1
+
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 9.2 ms
+scope-panel: WARN scope.signal: 10 blocks generated more than one block late, at worst 41.7 ms
+scope-panel: WARN scope.signal: 10 blocks generated more than one block late, at worst 41.2 ms
+scope-panel: WARN scope.signal: 5 blocks generated more than one block late, at worst 8.2 ms
+scope-panel: WARN scope.signal: 3 blocks generated more than one block late, at worst 14.3 ms

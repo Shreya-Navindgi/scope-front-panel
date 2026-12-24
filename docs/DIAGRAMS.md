@@ -152,7 +152,7 @@ sequenceDiagram
         S->>S: Record the lateness
     end
     S->>K: Process and per-thread CPU times, names
-    S->>K: RSS, USS, PSS, threads, open files
+    S->>K: RSS, USS, PSS, private dirty, threads, open files
     S->>K: System CPU and available memory
     K-->>S: Values, or "process gone"
     alt App has exited
