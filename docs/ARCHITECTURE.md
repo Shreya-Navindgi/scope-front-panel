@@ -1,6 +1,6 @@
 # Architecture
 
-Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4) is built and unit-tested; the display, application and monitor are not. Buffer sizes and data rates below are calculated, while CPU and Qt memory figures are estimates and are labelled that way.
+Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings and the application are built and tested. The stats output, soak driver, leak injector, logger and monitor are not. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
 
 The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
 
@@ -180,7 +180,8 @@ Measurements use the full-resolution record, at most 5 times per second. Readout
 ### 5.1 Rendering
 
 - A custom `QQuickItem` draws one line strip per channel with scene-graph geometry. Lines are 1 px wide because wider ones are optional in OpenGL ES 2.0.
-- V/div changes still work in Stop, because frames hold volts and not pixels.
+- V/div changes still work in Stop, because frames hold volts and not pixels. After a timebase change, the old frame is stretched around the trigger point until a new one arrives, so the trace always matches the time/div shown.
+- Text uses grey smoothing instead of subpixel smoothing, which WSLg's D3D12 driver draws in wrong colours.
 - The app uses one window with in-scene popups, since EGLFS supports one full-screen window.
 - **Rejected:** `QQuickPaintedItem`, which would paint on the CPU and upload a 1.28 MB texture per frame (77 MB/s at 60 fps), against at most 1.5 MB/s of vertices.
 
@@ -243,13 +244,15 @@ The three vertex copies are an assumption about Qt's internals.
 |---|---|---:|
 | App-owned buffers | Calculated above | 16.9 |
 | Framebuffers | 3 × 800 × 480 × 4, plus 800 × 480 × 4 depth/stencil | 5.9 |
-| Qt libraries, QML engine, fonts, GL driver | *Estimate, measured in Phase 2* | 120 |
+| Qt libraries, QML engine, fonts, GL driver | *Estimate; see the PC measurement below* | 120 |
 | Linux and other services | *Estimate* | 100 |
 | Native monitor collector | *Estimate* | 5 |
 | **Total** | **48% of 512 MB** | **247.7** |
 | **Free** | | **264.3** |
 
-If the Qt estimate is wrong by a factor of two, the total is 367.7 MB (72%), which still fits. The buffers we control are 3.3% of RAM, so Qt is the item to measure first.
+If the Qt estimate is wrong by a factor of two, the total is 367.7 MB (72%), which still fits. The buffers we control are 3.3% of RAM.
+
+**Measured on the development PC**, a few seconds after start: 190 MB in total (PSS), so about 173 MB besides our own buffers, against the estimate of 120 MB. This includes a desktop graphics driver that the target does not have, so it is not a target figure, but it is closer to the doubled estimate than to the original one. Only a measurement on the target settles it.
 
 ## 7. Data rates
 
@@ -296,16 +299,19 @@ Rendering dominates and is the least certain: at 10 ms per frame the total becom
 
 ## 9. Assumptions
 
-- Qt, its libraries and the GL driver use about 120 MB; Linux and services about 100 MB. Phase 2 measures the first.
+- On the target, Qt, its libraries and the GL driver use about 120 MB, and Linux and services about 100 MB. The PC needs more for the first (section 6).
 - Qt keeps up to three copies of the waveform vertices.
-- `QQuickWindow::update()` forces a redraw without uploading unchanged geometry. Phase 2 tests this first; the fallback is to re-upload every frame, at most 1.5 MB/s.
-- Development can request an OpenGL ES 2.0 context under WSLg. Phase 2 checks this.
 - The component format (input / processing / output) follows the task text, because the prep files it refers to were not supplied.
+
+Two earlier assumptions have been checked on the development PC:
+
+- **`QQuickWindow::update()` redraws without uploading unchanged geometry.** Qt's upload log at 100 ms/div shows 106 frames/s but only about 3 trace uploads per second. No fallback is needed.
+- **An OpenGL ES 2.0 context can be requested under WSLg.** The driver answers with ES 3.1, which includes 2.0, and the panel runs normally. This does not prove that nothing beyond 2.0 is used.
 
 ## 10. Limitations
 
 - **Target CPU use is unproven.** The estimate depends mostly on rendering cost, and a PC core is far faster than a Cortex-A8.
-- **WSLg is not the target.** Its GPU differs, frame pacing may be irregular, and EGLFS is not exercised. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
+- **WSLg is not the target.** Its GPU differs, and EGLFS is not exercised. Frame pacing depends on the platform plugin: with `wayland`, the default here, the panel runs at 60 fps, but `xcb` does not wait for vsync and runs at 70 to 130 fps. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
 - **A small leak can hide at first** in memory the process already holds. Phase 3 checks measured growth against the injected rate before the 1-hour runs.

@@ -17,12 +17,6 @@
     "ast_hash": "181f038773d58584f1d06f06dea43a28",
     "semantic_hash": ""
   },
-  "openspec/changes/phase1-architecture-design/.openspec.yaml": {
-    "mtime": 1798039797.4231074,
-    "seen": 1798048822.9679577,
-    "ast_hash": "bdc83d40f8cdea38001d37242bf8ce29",
-    "semantic_hash": ""
-  },
   "openspec/config.yaml": {
     "mtime": 1798037489.2124329,
     "seen": 1798048822.96796,
@@ -36,33 +30,15 @@
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE.md": {
-    "mtime": 1798092817.7216964,
-    "seen": 1798093181.60731,
-    "ast_hash": "7ec57d323f67458c044a25f19484bd6f",
+    "mtime": 1798095878.7656634,
+    "seen": 1798095991.7657022,
+    "ast_hash": "21c1002da706328057cbd71dad429641",
     "semantic_hash": ""
   },
   "docs/DIAGRAMS.md": {
     "mtime": 1798048541.3299904,
     "seen": 1798048822.967972,
     "ast_hash": "207aa95a3c9ff880f8eca12a4427ce66",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase1-architecture-design/design.md": {
-    "mtime": 1798048541.2402682,
-    "seen": 1798048822.9679728,
-    "ast_hash": "9fdf493ce3024ae46d7c4e429bd7b688",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase1-architecture-design/proposal.md": {
-    "mtime": 1798048215.644143,
-    "seen": 1798048822.9679737,
-    "ast_hash": "6ee30c5f6e12161de7bf77a6bd954b63",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase1-architecture-design/tasks.md": {
-    "mtime": 1798048830.9628391,
-    "seen": 1798093181.6073134,
-    "ast_hash": "3d45bcacb563d1ea4e18ee28061111d5",
     "semantic_hash": ""
   },
   "CMakePresets.json": {
@@ -126,15 +102,15 @@
     "semantic_hash": ""
   },
   "app/src/common/Constants.h": {
-    "mtime": 1798092496.5741837,
-    "seen": 1798093181.6072884,
-    "ast_hash": "b765d2377b69717a577cfe2ff0fcb3d2",
+    "mtime": 1798095179.426005,
+    "seen": 1798095991.7656682,
+    "ast_hash": "486fc7d8446d62bdaf50c92b0d3a2164",
     "semantic_hash": ""
   },
   "app/src/common/LatestValue.h": {
-    "mtime": 1798092496.615109,
-    "seen": 1798093181.6072893,
-    "ast_hash": "dd2dcd7ddf95e95b630ead5e60ee0701",
+    "mtime": 1798095179.44385,
+    "seen": 1798095991.7656693,
+    "ast_hash": "e1b9f69f281fcfa57f65f173e2ab0509",
     "semantic_hash": ""
   },
   "app/src/common/RecordView.h": {
@@ -191,12 +167,6 @@
     "ast_hash": "1662b4533dd8b3609b15af7a7783bfbb",
     "semantic_hash": ""
   },
-  "openspec/changes/phase2a-signal-core/.openspec.yaml": {
-    "mtime": 1798092117.771294,
-    "seen": 1798093181.607298,
-    "ast_hash": "2553a59472964f787498bb6431aca704",
-    "semantic_hash": ""
-  },
   "tests/app/tst_acquisition.cpp": {
     "mtime": 1798092776.1132812,
     "seen": 1798093181.6073,
@@ -216,9 +186,9 @@
     "semantic_hash": ""
   },
   "tests/app/tst_latestvalue.cpp": {
-    "mtime": 1798092726.4590707,
-    "seen": 1798093181.6073022,
-    "ast_hash": "1ba3e89cf249e3ba2e5ff27feecc8589",
+    "mtime": 1798095656.5194242,
+    "seen": 1798095991.7656953,
+    "ast_hash": "8dc003bebec1b6596c29fb57d884836a",
     "semantic_hash": ""
   },
   "tests/app/tst_measurements.cpp": {
@@ -246,75 +216,321 @@
     "semantic_hash": ""
   },
   "CMakeLists.txt": {
-    "mtime": 1798092496.5513923,
-    "seen": 1798093181.6073062,
-    "ast_hash": "3edf5b2d7817cc683d0939c1fc81d429",
+    "mtime": 1798095279.951802,
+    "seen": 1798095991.7657,
+    "ast_hash": "f5e14bb89dcdacd40b320e710cd4f38b",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798092817.6117911,
-    "seen": 1798093181.6073067,
-    "ast_hash": "cb7f5f2aa265024ee607d5295954784d",
+    "mtime": 1798095878.774925,
+    "seen": 1798095991.7657006,
+    "ast_hash": "ac1ad8df85e2aeb3e95e23342c672461",
     "semantic_hash": ""
   },
   "app/CMakeLists.txt": {
-    "mtime": 1798092496.5627134,
-    "seen": 1798093181.6073086,
-    "ast_hash": "b974e69998fd884e8a147262cac2680f",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/design.md": {
-    "mtime": 1798092817.765463,
-    "seen": 1798093181.6073143,
-    "ast_hash": "93a494d19c55ce3d575abc3a9ef1eadd",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/proposal.md": {
-    "mtime": 1798092119.3560593,
-    "seen": 1798093181.6073148,
-    "ast_hash": "1a7de7a0f675fdad359a1f35a852b849",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/specs/sample-buffering/spec.md": {
-    "mtime": 1798092119.4305608,
-    "seen": 1798093181.6073158,
-    "ast_hash": "6a27984e618d7c4acfd017e08253859f",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/specs/signal-generation/spec.md": {
-    "mtime": 1798092119.3768158,
-    "seen": 1798093181.6073163,
-    "ast_hash": "acbe1fd76f032dc8e4cf8a6b8f9ce80a",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/specs/triggered-acquisition/spec.md": {
-    "mtime": 1798092119.4580925,
-    "seen": 1798093181.6073167,
-    "ast_hash": "0ee26fade8723cf70cc3de51968dcf59",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/specs/waveform-decimation/spec.md": {
-    "mtime": 1798092119.4661946,
-    "seen": 1798093181.6073227,
-    "ast_hash": "7361b0bbc987354de8e3d398a5c4a6e1",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/specs/waveform-measurement/spec.md": {
-    "mtime": 1798092119.4825335,
-    "seen": 1798093181.6073234,
-    "ast_hash": "5b1c224927b9bd66bdd9583e777c3b15",
-    "semantic_hash": ""
-  },
-  "openspec/changes/phase2a-signal-core/tasks.md": {
-    "mtime": 1798092165.753446,
-    "seen": 1798093181.607324,
-    "ast_hash": "362bcea922f3e303b4a8d08e758f5a2d",
+    "mtime": 1798095341.9402595,
+    "seen": 1798095991.7657013,
+    "ast_hash": "0d3cfea6dea2c236946657c6d58b330e",
     "semantic_hash": ""
   },
   "tests/app/CMakeLists.txt": {
-    "mtime": 1798093051.5648012,
-    "seen": 1798093181.6073248,
-    "ast_hash": "ddd9ccd594d5ce3c3989fb3f26b7eeb2",
+    "mtime": 1798095609.4907248,
+    "seen": 1798095991.7657177,
+    "ast_hash": "6cb58bc6e46dea045c00062468fd09cf",
+    "semantic_hash": ""
+  },
+  "app/src/control/ChannelSettings.cpp": {
+    "mtime": 1798095656.4466434,
+    "seen": 1798095991.7656727,
+    "ast_hash": "1e7a0647c44b191278bc6d434a17202f",
+    "semantic_hash": ""
+  },
+  "app/src/control/ChannelSettings.h": {
+    "mtime": 1798095656.4219995,
+    "seen": 1798095991.7656736,
+    "ast_hash": "c82e4773b054e6cadf5b2ebfde6536e6",
+    "semantic_hash": ""
+  },
+  "app/src/control/Format.cpp": {
+    "mtime": 1798095296.3522627,
+    "seen": 1798095991.7656746,
+    "ast_hash": "759c6111651efa0bcd8ce161e5ea1451",
+    "semantic_hash": ""
+  },
+  "app/src/control/Format.h": {
+    "mtime": 1798095179.4511163,
+    "seen": 1798095991.7656767,
+    "ast_hash": "6f1c0cbadef22c5a19897151163a0077",
+    "semantic_hash": ""
+  },
+  "app/src/control/SettingsModel.cpp": {
+    "mtime": 1798095656.4710016,
+    "seen": 1798095991.7656775,
+    "ast_hash": "0e31b35d05145d2892336f0f46b2929f",
+    "semantic_hash": ""
+  },
+  "app/src/control/SettingsModel.h": {
+    "mtime": 1798095179.4837174,
+    "seen": 1798095991.7656782,
+    "ast_hash": "03f92beaefad6d972784c46fdd3c5d67",
+    "semantic_hash": ""
+  },
+  "app/src/control/Steps.h": {
+    "mtime": 1798095179.4837174,
+    "seen": 1798095991.7656786,
+    "ast_hash": "010219cc38e8a1addf1d78ef3de93159",
+    "semantic_hash": ""
+  },
+  "app/src/main.cpp": {
+    "mtime": 1798095497.6480112,
+    "seen": 1798095991.7656794,
+    "ast_hash": "0abce75303a954e4e84b790014ff9409",
+    "semantic_hash": ""
+  },
+  "app/src/view/FrameCounter.h": {
+    "mtime": 1798095279.4455307,
+    "seen": 1798095991.7656844,
+    "ast_hash": "9c8feb496125f7951cc68c0b1318ef71",
+    "semantic_hash": ""
+  },
+  "app/src/view/FrontPanel.cpp": {
+    "mtime": 1798095279.5964913,
+    "seen": 1798095991.7656853,
+    "ast_hash": "3ae7540d3a0cfbbcd6053529d4f6f543",
+    "semantic_hash": ""
+  },
+  "app/src/view/FrontPanel.h": {
+    "mtime": 1798095279.5712874,
+    "seen": 1798095991.7656858,
+    "ast_hash": "604b46f5116204a2413644195fae05c4",
+    "semantic_hash": ""
+  },
+  "app/src/view/Readouts.cpp": {
+    "mtime": 1798095279.543976,
+    "seen": 1798095991.7656863,
+    "ast_hash": "4005a05ea48132cea7a3f448fa0da46d",
+    "semantic_hash": ""
+  },
+  "app/src/view/Readouts.h": {
+    "mtime": 1798095279.5145252,
+    "seen": 1798095991.765687,
+    "ast_hash": "e70ffdaa41fecfd23f5e203a64714932",
+    "semantic_hash": ""
+  },
+  "app/src/view/SettingsTypes.h": {
+    "mtime": 1798095279.9681523,
+    "seen": 1798095991.7656875,
+    "ast_hash": "60a4470adf2d0631c15dfe367cd4c4b3",
+    "semantic_hash": ""
+  },
+  "app/src/view/WaveformGeometry.cpp": {
+    "mtime": 1798095179.5084114,
+    "seen": 1798095991.7656882,
+    "ast_hash": "3275b30ce51eaf3b4492b9fe2a4dc461",
+    "semantic_hash": ""
+  },
+  "app/src/view/WaveformGeometry.h": {
+    "mtime": 1798095179.5018353,
+    "seen": 1798095991.7656887,
+    "ast_hash": "a554d18070082f34b7578bf31faff1fa",
+    "semantic_hash": ""
+  },
+  "app/src/view/WaveformItem.cpp": {
+    "mtime": 1798095656.4946012,
+    "seen": 1798095991.7656891,
+    "ast_hash": "a4a69caa795ac80c743ca24affef5ad1",
+    "semantic_hash": ""
+  },
+  "app/src/view/WaveformItem.h": {
+    "mtime": 1798095279.6273704,
+    "seen": 1798095991.7656896,
+    "ast_hash": "95055afae4c351bb4144adffdea0a4ae",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase1-architecture-design/.openspec.yaml": {
+    "mtime": 1798039797.4231074,
+    "seen": 1798095991.76569,
+    "ast_hash": "bdc83d40f8cdea38001d37242bf8ce29",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/.openspec.yaml": {
+    "mtime": 1798092117.771294,
+    "seen": 1798095991.7656906,
+    "ast_hash": "2553a59472964f787498bb6431aca704",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/.openspec.yaml": {
+    "mtime": 1798094941.1817973,
+    "seen": 1798095991.765691,
+    "ast_hash": "2553a59472964f787498bb6431aca704",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_frontpanel.cpp": {
+    "mtime": 1798095609.428941,
+    "seen": 1798095991.7656937,
+    "ast_hash": "cade5a9c806ba22621a4349f66335d43",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_settings.cpp": {
+    "mtime": 1798095609.393154,
+    "seen": 1798095991.7656968,
+    "ast_hash": "c4f92b744993c6ec9d739b59b5bbdf5e",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_waveform.cpp": {
+    "mtime": 1798095609.4128544,
+    "seen": 1798095991.7656987,
+    "ast_hash": "2d2ab747879fba8e03ab99ed8e455cbb",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase1-architecture-design/design.md": {
+    "mtime": 1798048541.2402682,
+    "seen": 1798095991.7657037,
+    "ast_hash": "9fdf493ce3024ae46d7c4e429bd7b688",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase1-architecture-design/proposal.md": {
+    "mtime": 1798048215.644143,
+    "seen": 1798095991.7657042,
+    "ast_hash": "6ee30c5f6e12161de7bf77a6bd954b63",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase1-architecture-design/tasks.md": {
+    "mtime": 1798048830.9628391,
+    "seen": 1798095991.7657046,
+    "ast_hash": "3d45bcacb563d1ea4e18ee28061111d5",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/design.md": {
+    "mtime": 1798093195.8162973,
+    "seen": 1798095991.765705,
+    "ast_hash": "16d0378660a4e1d1bbf55493e0128285",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/proposal.md": {
+    "mtime": 1798092119.3560593,
+    "seen": 1798095991.7657058,
+    "ast_hash": "1a7de7a0f675fdad359a1f35a852b849",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/specs/sample-buffering/spec.md": {
+    "mtime": 1798092119.4305608,
+    "seen": 1798095991.7657063,
+    "ast_hash": "6a27984e618d7c4acfd017e08253859f",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/specs/signal-generation/spec.md": {
+    "mtime": 1798092119.3768158,
+    "seen": 1798095991.7657068,
+    "ast_hash": "acbe1fd76f032dc8e4cf8a6b8f9ce80a",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/specs/triggered-acquisition/spec.md": {
+    "mtime": 1798092119.4580925,
+    "seen": 1798095991.7657073,
+    "ast_hash": "0ee26fade8723cf70cc3de51968dcf59",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/specs/waveform-decimation/spec.md": {
+    "mtime": 1798092119.4661946,
+    "seen": 1798095991.7657077,
+    "ast_hash": "7361b0bbc987354de8e3d398a5c4a6e1",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/specs/waveform-measurement/spec.md": {
+    "mtime": 1798092119.4825335,
+    "seen": 1798095991.7657082,
+    "ast_hash": "5b1c224927b9bd66bdd9583e777c3b15",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-12-24-phase2a-signal-core/tasks.md": {
+    "mtime": 1798093195.8605323,
+    "seen": 1798095991.7657092,
+    "ast_hash": "0c3d64d87faee0a89f472f53d0f91bcf",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/design.md": {
+    "mtime": 1798095878.7917824,
+    "seen": 1798095991.7657099,
+    "ast_hash": "69e44383db54bb2de5c34cf0a2fbb813",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/proposal.md": {
+    "mtime": 1798095106.656039,
+    "seen": 1798095991.7657106,
+    "ast_hash": "e19908ff90c640b7e1f4d93a86b9e428",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/specs/app-startup/spec.md": {
+    "mtime": 1798095106.6813822,
+    "seen": 1798095991.765711,
+    "ast_hash": "01d1d7dd7f7f6c500fb067bfcdf91c24",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/specs/panel-screen/spec.md": {
+    "mtime": 1798095106.6813822,
+    "seen": 1798095991.765712,
+    "ast_hash": "12b64ab1f16492f982cf9a4755cec9c5",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/specs/panel-settings/spec.md": {
+    "mtime": 1798095106.672609,
+    "seen": 1798095991.7657127,
+    "ast_hash": "1652642ef320d358ca9e67e3c4a37661",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/specs/waveform-display/spec.md": {
+    "mtime": 1798095106.6654532,
+    "seen": 1798095991.7657132,
+    "ast_hash": "67e83f5747dcc578ac872aaaf6b6dc78",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2b-front-panel-screen/tasks.md": {
+    "mtime": 1798095106.6978548,
+    "seen": 1798095991.7657137,
+    "ast_hash": "430285c9dfe1687192780a2a0bd93c8f",
+    "semantic_hash": ""
+  },
+  "openspec/specs/sample-buffering/spec.md": {
+    "mtime": 1798094747.623347,
+    "seen": 1798095991.7657142,
+    "ast_hash": "08d87435037f7f6a6cb8e5b6d2509446",
+    "semantic_hash": ""
+  },
+  "openspec/specs/signal-generation/spec.md": {
+    "mtime": 1798094747.6862679,
+    "seen": 1798095991.7657146,
+    "ast_hash": "aa8f6d8204b3ebd010872d34e4a8be87",
+    "semantic_hash": ""
+  },
+  "openspec/specs/triggered-acquisition/spec.md": {
+    "mtime": 1798094747.743306,
+    "seen": 1798095991.7657151,
+    "ast_hash": "dce456c67a2bcd6ceed726690469d311",
+    "semantic_hash": ""
+  },
+  "openspec/specs/waveform-decimation/spec.md": {
+    "mtime": 1798094747.8088033,
+    "seen": 1798095991.7657156,
+    "ast_hash": "ca84670f4ca07f245b0d44e2727e672d",
+    "semantic_hash": ""
+  },
+  "openspec/specs/waveform-measurement/spec.md": {
+    "mtime": 1798094747.8787088,
+    "seen": 1798095991.765717,
+    "ast_hash": "cec471a4e85c8b71ac4b897ef365ee5b",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/fastest-10us-glitch.png": {
+    "mtime": 1798095799.7713156,
+    "seen": 1798095991.7657206,
+    "ast_hash": "d9929ef53be3773595634fd9d76b8757",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/slowest-100ms-glitch.png": {
+    "mtime": 1798095805.9527571,
+    "seen": 1798095991.7657213,
+    "ast_hash": "81677024bd612ab7a126c697bba001c5",
     "semantic_hash": ""
   }
 }

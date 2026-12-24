@@ -31,10 +31,13 @@ public:
         publish();
     }
 
+    // Any thread: whether a value is waiting for the reader.
+    bool hasNew() const { return m_middle.load(std::memory_order_relaxed) & kFresh; }
+
     // Reader thread: true if a newer value is now in value().
     bool update()
     {
-        if (!(m_middle.load(std::memory_order_relaxed) & kFresh))
+        if (!hasNew())
             return false;
         m_front = m_middle.exchange(m_front, std::memory_order_acq_rel) & kIndex;
         return true;

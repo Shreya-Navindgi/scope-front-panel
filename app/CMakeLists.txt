@@ -13,6 +13,13 @@ add_library(scope_core STATIC
     src/common/RecordView.h
     src/common/Results.h
     src/common/Settings.h
+    src/control/ChannelSettings.cpp
+    src/control/ChannelSettings.h
+    src/control/Format.cpp
+    src/control/Format.h
+    src/control/SettingsModel.cpp
+    src/control/SettingsModel.h
+    src/control/Steps.h
     src/processing/Decimator.cpp
     src/processing/Decimator.h
     src/processing/Measurements.cpp
@@ -22,3 +29,50 @@ add_library(scope_core STATIC
 )
 target_include_directories(scope_core PUBLIC src)
 target_link_libraries(scope_core PUBLIC Qt6::Core)
+
+# The ThreadSanitizer build covers the lock-free code only and needs no display.
+if(SCOPE_TSAN)
+    return()
+endif()
+
+qt_policy(SET QTP0001 NEW) # modules are found under the resource path /qt/qml
+qt_policy(SET QTP0004 NEW)
+
+# Lets the QML module see the settings classes.
+qt_extract_metatypes(scope_core)
+
+# The screen, as a library so that a test can load it.
+set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+qt_add_library(scope_ui STATIC)
+qt_add_qml_module(scope_ui
+    URI ScopePanel
+    VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/ScopePanel
+    QML_FILES
+        qml/ChannelPopup.qml
+        qml/ChannelReadout.qml
+        qml/ChoiceRow.qml
+        qml/Main.qml
+        qml/PanelButton.qml
+        qml/PanelPopup.qml
+        qml/Stepper.qml
+        qml/Theme.qml
+        qml/TriggerPopup.qml
+    SOURCES
+        src/view/FrameCounter.h
+        src/view/FrontPanel.cpp
+        src/view/FrontPanel.h
+        src/view/Readouts.cpp
+        src/view/Readouts.h
+        src/view/SettingsTypes.h
+        src/view/WaveformGeometry.cpp
+        src/view/WaveformGeometry.h
+        src/view/WaveformItem.cpp
+        src/view/WaveformItem.h
+)
+target_include_directories(scope_ui PUBLIC src src/view)
+target_link_libraries(scope_ui PUBLIC scope_core Qt6::Quick)
+
+qt_add_executable(scope-panel src/main.cpp)
+target_compile_definitions(scope-panel PRIVATE SCOPE_VERSION="${PROJECT_VERSION}")
+target_link_libraries(scope-panel PRIVATE scope_ui scope_uiplugin)

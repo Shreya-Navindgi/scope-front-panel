@@ -21,6 +21,9 @@ set(CMAKE_AUTOMOC ON)
 option(SCOPE_TSAN "Build with ThreadSanitizer and run only the lock-free tests" OFF)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Test)
+if(NOT SCOPE_TSAN)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Quick)
+endif()
 
 add_compile_options(-Wall -Wextra -Wpedantic -Wshadow)
 if(SCOPE_TSAN)

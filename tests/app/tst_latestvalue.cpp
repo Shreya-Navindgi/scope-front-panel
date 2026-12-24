@@ -23,8 +23,11 @@ private slots:
         LatestValue<int> latest;
         latest.write(1);
         latest.write(2);
+        QVERIFY(latest.hasNew());
         latest.write(3);
+        QVERIFY(latest.hasNew());
         QVERIFY(latest.update());
+        QVERIFY(!latest.hasNew());
         QCOMPARE(latest.value(), 3);
         QVERIFY(!latest.update()); // nothing newer
         QCOMPARE(latest.value(), 3);
