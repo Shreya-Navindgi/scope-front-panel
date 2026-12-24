@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE.md": {
-    "mtime": 1798048541.314068,
-    "seen": 1798048822.9679713,
-    "ast_hash": "b84f31cf7c9ace2b3584bd066ab652c2",
+    "mtime": 1798092817.7216964,
+    "seen": 1798093181.60731,
+    "ast_hash": "7ec57d323f67458c044a25f19484bd6f",
     "semantic_hash": ""
   },
   "docs/DIAGRAMS.md": {
@@ -60,9 +60,261 @@
     "semantic_hash": ""
   },
   "openspec/changes/phase1-architecture-design/tasks.md": {
-    "mtime": 1798048559.2108743,
-    "seen": 1798048822.9679742,
-    "ast_hash": "069b67495864d368728d345b86ca9828",
+    "mtime": 1798048830.9628391,
+    "seen": 1798093181.6073134,
+    "ast_hash": "3d45bcacb563d1ea4e18ee28061111d5",
+    "semantic_hash": ""
+  },
+  "CMakePresets.json": {
+    "mtime": 1798092496.5572386,
+    "seen": 1798093181.6072795,
+    "ast_hash": "d7b1321dbee413ecd4adb7153f57d724",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/Acquisition.cpp": {
+    "mtime": 1798092776.082671,
+    "seen": 1798093181.6072817,
+    "ast_hash": "8808c0d0e6867f5e59224f0fdfac3a0a",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/Acquisition.h": {
+    "mtime": 1798092776.0413945,
+    "seen": 1798093181.6072829,
+    "ast_hash": "43fadde02312b6429337bcbed394b356",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/ChannelBuffers.h": {
+    "mtime": 1798092496.632001,
+    "seen": 1798093181.6072838,
+    "ast_hash": "25c6ff3062df7fe823bd73a4731bcb3c",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/EdgeTrigger.h": {
+    "mtime": 1798092583.4817257,
+    "seen": 1798093181.6072843,
+    "ast_hash": "f3af57d22bcfbee9e10651fb7da8b79c",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/RingBuffer.h": {
+    "mtime": 1798092496.623292,
+    "seen": 1798093181.6072848,
+    "ast_hash": "c1b84b2d2d6aef6537963eace33211bc",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/SignalGenerator.cpp": {
+    "mtime": 1798092583.4732852,
+    "seen": 1798093181.6072853,
+    "ast_hash": "c4034746b74e505c20cbdac344553ef2",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/SignalGenerator.h": {
+    "mtime": 1798092583.460907,
+    "seen": 1798093181.607286,
+    "ast_hash": "02c8e83330d9b6eddf23002551eb8f36",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/SignalPath.cpp": {
+    "mtime": 1798092583.625288,
+    "seen": 1798093181.6072867,
+    "ast_hash": "c14f7acf926a9806bed8fc363fb9ee71",
+    "semantic_hash": ""
+  },
+  "app/src/acquisition/SignalPath.h": {
+    "mtime": 1798092583.625288,
+    "seen": 1798093181.6072876,
+    "ast_hash": "93d8ab857127fb4e96fb6eedf680d5a4",
+    "semantic_hash": ""
+  },
+  "app/src/common/Constants.h": {
+    "mtime": 1798092496.5741837,
+    "seen": 1798093181.6072884,
+    "ast_hash": "b765d2377b69717a577cfe2ff0fcb3d2",
+    "semantic_hash": ""
+  },
+  "app/src/common/LatestValue.h": {
+    "mtime": 1798092496.615109,
+    "seen": 1798093181.6072893,
+    "ast_hash": "dd2dcd7ddf95e95b630ead5e60ee0701",
+    "semantic_hash": ""
+  },
+  "app/src/common/RecordView.h": {
+    "mtime": 1798092496.6036952,
+    "seen": 1798093181.60729,
+    "ast_hash": "075f735da2f3eb1d1ed3688a92132cd6",
+    "semantic_hash": ""
+  },
+  "app/src/common/Results.h": {
+    "mtime": 1798092496.5928264,
+    "seen": 1798093181.6072905,
+    "ast_hash": "1a0ca3291fe53cb8b1b40aa30499baf1",
+    "semantic_hash": ""
+  },
+  "app/src/common/Settings.h": {
+    "mtime": 1798092496.58532,
+    "seen": 1798093181.6072915,
+    "ast_hash": "a8917a09bdd175a71b8cef804a48f2d8",
+    "semantic_hash": ""
+  },
+  "app/src/processing/Decimator.cpp": {
+    "mtime": 1798092583.5845954,
+    "seen": 1798093181.607292,
+    "ast_hash": "07bf0657afc20787c10547db4977e26a",
+    "semantic_hash": ""
+  },
+  "app/src/processing/Decimator.h": {
+    "mtime": 1798092583.5081103,
+    "seen": 1798093181.6072927,
+    "ast_hash": "e7c9ea983f64f14497e53b080e07d52a",
+    "semantic_hash": ""
+  },
+  "app/src/processing/Measurements.cpp": {
+    "mtime": 1798092583.5989628,
+    "seen": 1798093181.6072934,
+    "ast_hash": "20db9a9e8a0a4a91eee8bc1f61b78706",
+    "semantic_hash": ""
+  },
+  "app/src/processing/Measurements.h": {
+    "mtime": 1798092583.5947096,
+    "seen": 1798093181.6072938,
+    "ast_hash": "475304df43255e26bf4c4a1f0930e766",
+    "semantic_hash": ""
+  },
+  "app/src/processing/RecordProcessor.cpp": {
+    "mtime": 1798092583.620677,
+    "seen": 1798093181.6072946,
+    "ast_hash": "070367ca722909578ce0d7053d7d4ed6",
+    "semantic_hash": ""
+  },
+  "app/src/processing/RecordProcessor.h": {
+    "mtime": 1798092583.6087508,
+    "seen": 1798093181.607295,
+    "ast_hash": "1662b4533dd8b3609b15af7a7783bfbb",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/.openspec.yaml": {
+    "mtime": 1798092117.771294,
+    "seen": 1798093181.607298,
+    "ast_hash": "2553a59472964f787498bb6431aca704",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_acquisition.cpp": {
+    "mtime": 1798092776.1132812,
+    "seen": 1798093181.6073,
+    "ast_hash": "c7d4af10d498ada6dac0074b289ecae3",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_decimator.cpp": {
+    "mtime": 1798092726.4850974,
+    "seen": 1798093181.6073008,
+    "ast_hash": "1d8cd73e624269162617a6aa75e1dc62",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_generator.cpp": {
+    "mtime": 1798092726.4761565,
+    "seen": 1798093181.6073015,
+    "ast_hash": "479ff653f92d6acc706db9e2ee4aa23d",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_latestvalue.cpp": {
+    "mtime": 1798092726.4590707,
+    "seen": 1798093181.6073022,
+    "ast_hash": "1ba3e89cf249e3ba2e5ff27feecc8589",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_measurements.cpp": {
+    "mtime": 1798092726.4916842,
+    "seen": 1798093181.6073027,
+    "ast_hash": "e8de9c50566fdbb54062f636f5309fda",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_ringbuffer.cpp": {
+    "mtime": 1798093051.5396614,
+    "seen": 1798093181.6073034,
+    "ast_hash": "aafa9ce96119c4fc559f209100ad0f53",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_signalpath.cpp": {
+    "mtime": 1798092726.4971147,
+    "seen": 1798093181.6073039,
+    "ast_hash": "824d7ef726bc90d77e8d6827244a71ff",
+    "semantic_hash": ""
+  },
+  "tests/app/tst_trigger.cpp": {
+    "mtime": 1798092726.4804754,
+    "seen": 1798093181.6073043,
+    "ast_hash": "fa113563cf32a575d9f1ca24c92e06cb",
+    "semantic_hash": ""
+  },
+  "CMakeLists.txt": {
+    "mtime": 1798092496.5513923,
+    "seen": 1798093181.6073062,
+    "ast_hash": "3edf5b2d7817cc683d0939c1fc81d429",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798092817.6117911,
+    "seen": 1798093181.6073067,
+    "ast_hash": "cb7f5f2aa265024ee607d5295954784d",
+    "semantic_hash": ""
+  },
+  "app/CMakeLists.txt": {
+    "mtime": 1798092496.5627134,
+    "seen": 1798093181.6073086,
+    "ast_hash": "b974e69998fd884e8a147262cac2680f",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/design.md": {
+    "mtime": 1798092817.765463,
+    "seen": 1798093181.6073143,
+    "ast_hash": "93a494d19c55ce3d575abc3a9ef1eadd",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/proposal.md": {
+    "mtime": 1798092119.3560593,
+    "seen": 1798093181.6073148,
+    "ast_hash": "1a7de7a0f675fdad359a1f35a852b849",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/specs/sample-buffering/spec.md": {
+    "mtime": 1798092119.4305608,
+    "seen": 1798093181.6073158,
+    "ast_hash": "6a27984e618d7c4acfd017e08253859f",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/specs/signal-generation/spec.md": {
+    "mtime": 1798092119.3768158,
+    "seen": 1798093181.6073163,
+    "ast_hash": "acbe1fd76f032dc8e4cf8a6b8f9ce80a",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/specs/triggered-acquisition/spec.md": {
+    "mtime": 1798092119.4580925,
+    "seen": 1798093181.6073167,
+    "ast_hash": "0ee26fade8723cf70cc3de51968dcf59",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/specs/waveform-decimation/spec.md": {
+    "mtime": 1798092119.4661946,
+    "seen": 1798093181.6073227,
+    "ast_hash": "7361b0bbc987354de8e3d398a5c4a6e1",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/specs/waveform-measurement/spec.md": {
+    "mtime": 1798092119.4825335,
+    "seen": 1798093181.6073234,
+    "ast_hash": "5b1c224927b9bd66bdd9583e777c3b15",
+    "semantic_hash": ""
+  },
+  "openspec/changes/phase2a-signal-core/tasks.md": {
+    "mtime": 1798092165.753446,
+    "seen": 1798093181.607324,
+    "ast_hash": "362bcea922f3e303b4a8d08e758f5a2d",
+    "semantic_hash": ""
+  },
+  "tests/app/CMakeLists.txt": {
+    "mtime": 1798093051.5648012,
+    "seen": 1798093181.6073248,
+    "ast_hash": "ddd9ccd594d5ce3c3989fb3f26b7eeb2",
     "semantic_hash": ""
   }
 }

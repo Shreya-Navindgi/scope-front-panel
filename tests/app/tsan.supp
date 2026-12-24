@@ -1,0 +1,3 @@
+# Qt is not built with ThreadSanitizer, so the way Qt Test stops its own watchdog
+# thread looks like a race when the machine is busy. Nothing else is suppressed.
+race:QWaitCondition::~QWaitCondition

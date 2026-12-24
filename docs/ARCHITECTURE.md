@@ -1,6 +1,6 @@
 # Architecture
 
-Phase 1 design for the real-time oscilloscope front panel and its CPU and memory monitor. Nothing is built yet: buffer sizes and data rates below are calculated, while CPU and Qt memory figures are estimates and are labelled that way.
+Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4) is built and unit-tested; the display, application and monitor are not. Buffer sizes and data rates below are calculated, while CPU and Qt memory figures are estimates and are labelled that way.
 
 The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
 
@@ -310,9 +310,7 @@ Rendering dominates and is the least certain: at 10 ms per frame the total becom
 - **Signals between records are not shown.** Only captured records reach the screen.
 - **A small leak can hide at first** in memory the process already holds. Phase 3 checks measured growth against the injected rate before the 1-hour runs.
 
-## 11. Open questions for Session 1
+## 11. Settled choices
 
-The design uses the default for each unless the reviewers prefer otherwise.
-
-1. **Preset frequencies, or any frequency?** Default: 1-2-5 presets, which make ±1% achievable for every clean signal. Any frequency from 10 Hz to 100 kHz would need interpolated peaks and edges.
-2. **May the fastest-timebase glitch screenshot trigger on the spike?** Default: yes. Otherwise the spike is rarely in view.
+1. **Signal frequencies are 1-2-5 presets only.** This is what makes ±1% achievable for every clean signal. Any frequency from 10 Hz to 100 kHz would need interpolated peaks and edges.
+2. **The fastest-timebase glitch screenshot triggers on the spike.** At 10 µs/div the spike is rarely in view otherwise.
