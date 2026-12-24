@@ -327,14 +327,20 @@ Two earlier assumptions have been checked on the development PC:
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
 - **A small leak needs a long run.** The app's own memory moves in steps while settings change, and a straight-line fit cannot tell a step from growth. Most are below 200 KB.
-- **One step is much larger and its cause is open.** With `--soak --seed 42`, memory grew by 1.6 MB within a second at 8:26, right after the change to 10 µs/div, with and without an injected leak. It is `malloc` memory of one of the app's threads. Runs of 9 to 10 minutes therefore gave FAIL in both cases:
+- **One step is much larger: 1.6 MB from Qt's window frame.** On a Wayland desktop, Qt draws the title bar and borders into a picture as large as the window (806 × 513 pixels × 4 bytes = 1,653,912 bytes). When it redraws the frame, it creates the new picture before it frees the old one, so one later redraw can extend the heap by a second picture. This was found by tracing the heap extension to `QWaylandAbstractDecoration::contentImage()`. None of our code is involved.
+  - **It happens at most once.** With about 100 forced redraws, Qt alternated between the same two memory blocks and memory did not grow.
+  - **The moment is random.** It came at 8:26 in two runs, during start-up in another, and not at all in others with the same seed. What makes Qt redraw the frame in a normal run is not known.
+  - **The target is not affected.** EGLFS has no window frames.
+  - **It can distort the leak check:**
 
-  | Run after 2 min of warm-up | Measured growth | Without the step |
-  |---|---:|---:|
-  | 10 min, leak of 50 KB/min ([trial](../runs/trial-10min/)) | +245 KB/min | +53.5 KB/min |
-  | 9 min, no leak | +115 KB/min | −1.5 KB/min |
+    | Run | Measured growth | Without the step |
+    |---|---:|---:|
+    | 10 min, leak of 50 KB/min ([trial](../runs/trial-10min/)) | +245 KB/min | +53.5 KB/min |
+    | 9 min, no leak | +115 KB/min | −1.5 KB/min |
+    | [20 min, no leak](../runs/no-leak-20min/), step did not occur | −2.7 KB/min | |
 
-  If it happens only once, it adds about 10 KB/min to a 1-hour run with 5 minutes of warm-up. Whether it repeats is a question for those runs.
+    In a 1-hour run with 5 minutes of warm-up it would add up to 44 KB/min, depending on when it comes. That is enough for a false FAIL.
+- **Short stalls of the display.** In the 20-minute run, no frame was shown for about 0.8 s at 471, 643 and 815 s. The panel's CPU use fell and no samples were lost, so it was waiting and not overloaded. The regular distance of 172 s suggests a cause outside the panel, but this is not proven. 99.4% of live seconds still had at least 30 fps.
 - **The wall clock is unreliable under WSL2.** It jumped ahead by 20 s in 8 minutes. The app times everything on the monotonic clock, but log timestamps are wall-clock times, so intervals between them can look too long. The monitor also measures on the monotonic clock and gives both times in its CSV file.
 
 ## 11. Settled choices

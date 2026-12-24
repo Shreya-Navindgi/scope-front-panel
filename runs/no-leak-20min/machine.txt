@@ -1,0 +1,7 @@
+CPU: Intel(R) Core(TM) 5 315
+Cores: 6 physical, 6 logical
+RAM: 7662 MB
+GPU renderer: D3D12 (Intel(R) Graphics)
+OS: Ubuntu 24.04.5 LTS, kernel 6.18.58.1-microsoft-standard-WSL2
+Qt: 6.8.3
+Python: 3.12.3, psutil 7.2.2

@@ -8,6 +8,7 @@ A real-time front panel for a simulated 2-channel oscilloscope, designed for a s
 - [Diagrams](docs/DIAGRAMS.md)
 - [Deployment](docs/DEPLOYMENT.md): collecting the monitor's numbers on the target
 - [Trial run](runs/trial-10min/): 10 minutes with a leak injected on purpose
+- [Check run](runs/no-leak-20min/): 20 minutes without a leak
 
 ![The panel at 10 µs/div, triggered on a one-sample glitch](docs/screenshots/fastest-10us-glitch.png)
 
@@ -100,7 +101,7 @@ The same, with a leak of 50 KB per minute (1 KB = 1,024 bytes):
 GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50
 ```
 
-A leak this small needs a run of well over 8 minutes, because the panel's own memory also moves in steps: usually up to 200 KB, and once 1.6 MB. The monitor's report names the largest step. Do not start or stop other Qt programs during such a run ([why](docs/ARCHITECTURE.md#56-monitor)).
+A leak this small needs a run of well over 8 minutes, because the panel's own memory also moves in steps: usually up to 200 KB, and at most once 1.6 MB ([why](docs/ARCHITECTURE.md#10-limitations)). The monitor's report names the largest step. Do not start or stop other Qt programs during such a run ([why](docs/ARCHITECTURE.md#56-monitor)).
 
 ### Stats line
 
@@ -181,6 +182,16 @@ The run ends after the duration, on Ctrl+C, or when the panel exits. A panel tha
 | `--out <DIR>` | Folder for the results (default `runs/<date and time>`). A folder with a run in it is refused |
 | `--log <FILE>` | Log file (default `monitor.log` in the results folder) |
 | `--no-live` | No live view |
+
+For the 1-hour runs, give the panel `--log` with the same folder, so that its log is kept with the results:
+
+```bash
+monitor --duration 60m --interval 1s --out runs/run1-normal/ -- \
+    env GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --soak --seed 42 --log runs/run1-normal/app.log
+
+monitor --duration 60m --interval 1s --out runs/run2-leak/ -- \
+    env GALLIUM_DRIVER=d3d12 ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50 --log runs/run2-leak/app.log
+```
 
 Use `1s` for long runs. The panel reports its frame rate once per second, so longer intervals miss some values, and much shorter ones add load.
 

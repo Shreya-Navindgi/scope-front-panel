@@ -1,0 +1,1 @@
+/home/shreya_navindgi/build/monitor-venv/bin/python3.12 /home/shreya_navindgi/build/monitor-venv/bin/monitor --duration 20m --out runs/no-leak-20min/ -- env GALLIUM_DRIVER=d3d12 /home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --log runs/no-leak-20min/app.log
