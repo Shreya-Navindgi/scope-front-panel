@@ -15,6 +15,8 @@ namespace scope {
 class SignalPath
 {
 public:
+    static constexpr std::uint32_t kWorkerStackSize = 256 * 1024; // bytes
+
     SignalPath();
     ~SignalPath();
     SignalPath(const SignalPath &) = delete;
@@ -38,6 +40,15 @@ public:
     std::uint32_t elapsedBlocks() const { return m_elapsedBlocks.load(std::memory_order_relaxed); }
     const float *storage(std::size_t channel) const { return m_buffers.storage(channel); }
 
+    // Timings, each with a single reader thread.
+    StageTimer &generationTime() { return m_generationTime; }
+    StageTimer &searchTime() { return m_searchTime; } // without decimation and measurement
+    StageTimer &decimationTime() { return m_processor.decimationTime; }
+    StageTimer &measurementTime() { return m_processor.measurementTime; }
+    // How late each block was that started more than one block behind real time.
+    StageTimer &lateness() { return m_lateness; }
+    RecordProcessor::Sizes lastDecimation() const { return m_processor.lastSizes(); }
+
 private:
     class GeneratorThread;
     class AcquisitionThread;
@@ -49,6 +60,9 @@ private:
     LatestValue<AcquisitionSettings> m_acquisitionSettings;
     QSemaphore m_blockReady; // wakes the acquisition thread; carries no data
     std::atomic<std::uint32_t> m_elapsedBlocks{0}; // generated or dropped
+    StageTimer m_generationTime;
+    StageTimer m_searchTime;
+    StageTimer m_lateness;
     std::atomic<bool> m_stopGenerator{false};
     std::atomic<bool> m_stopAcquisition{false};
     std::unique_ptr<GeneratorThread> m_generatorThread;

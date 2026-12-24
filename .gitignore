@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 # graphify working files
 graphify-out/.graphify_*
+# default log folder of the app
+logs/

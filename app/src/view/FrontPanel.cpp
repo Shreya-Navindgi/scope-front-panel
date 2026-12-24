@@ -44,6 +44,10 @@ void FrontPanel::setWindow(QQuickWindow *window)
             Qt::DirectConnection);
     connect(window, &QQuickWindow::frameSwapped, this, &FrontPanel::onFrameShown,
             Qt::QueuedConnection);
+    connect(window, &QQuickWindow::beforeSynchronizing, this,
+            [this] { m_frameCounter.beginDrawing(); }, Qt::DirectConnection);
+    connect(window, &QQuickWindow::afterRendering, this, [this] { m_frameCounter.endDrawing(); },
+            Qt::DirectConnection);
     connect(window, &QObject::destroyed, this, [this] { m_window = nullptr; });
     requestFrame();
 }
@@ -57,6 +61,7 @@ void FrontPanel::sendSettings()
 void FrontPanel::onRunningChanged()
 {
     const bool running = m_settings.running();
+    m_frameCounter.setRunning(running);
     m_readouts.restartFrameRate(m_frameCounter, running);
     if (running) {
         m_frameRateTimer.start();

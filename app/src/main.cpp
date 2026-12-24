@@ -1,8 +1,15 @@
+#include "common/LeakInjector.h"
+#include "common/Log.h"
+#include "common/Logger.h"
+#include "common/NonBlockingWriter.h"
+#include "common/Options.h"
+#include "common/PerformanceLog.h"
+#include "common/StatsPublisher.h"
+#include "control/SettingsLog.h"
+#include "control/SoakDriver.h"
 #include "view/FrontPanel.h"
 
-#include <QCommandLineParser>
 #include <QGuiApplication>
-#include <QLoggingCategory>
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
 #include <QQmlApplicationEngine>
@@ -11,9 +18,30 @@
 #include <QScreen>
 #include <QThread>
 
+#include <csignal>
+#include <cstdio>
+
+#include <unistd.h>
+
+using namespace scope;
+
 namespace {
 
-Q_LOGGING_CATEGORY(lcStartup, "scope.startup")
+void logOptions(const Options &options)
+{
+    qCInfo(lcStartup).noquote() << "scope-panel" << QGuiApplication::applicationVersion()
+                                << "| process:" << QGuiApplication::applicationPid()
+                                << "| command:" << QGuiApplication::arguments().join(' ');
+    const QString stats = options.stats == StatsTarget::Stdout ? "stdout"
+        : options.stats == StatsTarget::File                   ? "file " + options.statsFile
+                                                               : "off";
+    qCInfo(lcStartup).noquote()
+        << "glitch:" << (options.glitch ? "on" : "off")
+        << "| soak:" << (options.soak ? QString("on, seed %1").arg(options.seed) : "off")
+        << "| leak:"
+        << (options.leakKbPerMinute ? QString("%1 KB/min").arg(*options.leakKbPerMinute) : "off")
+        << "| stats:" << stats;
+}
 
 void logPlatform()
 {
@@ -25,8 +53,9 @@ void logPlatform()
            screen ? screen->devicePixelRatio() : 0.0, screen ? screen->refreshRate() : 0.0);
 }
 
-// Must run on the thread that renders, where the OpenGL context is current.
-void logRendering(QQuickWindow *window)
+// Returns the renderer's name. Must run on the thread that renders, where the
+// OpenGL context is current.
+QString logRendering(QQuickWindow *window)
 {
     const QSGRendererInterface *renderer = window->rendererInterface();
     const bool threaded = QThread::currentThread() != qGuiApp->thread();
@@ -45,6 +74,13 @@ void logRendering(QQuickWindow *window)
         version = reinterpret_cast<const char *>(context->functions()->glGetString(GL_VERSION));
     }
     qCInfo(lcStartup, "GL renderer: %s | version: %s", name ? name : "none", version ? version : "none");
+    return name ? QString::fromUtf8(name) : QString("none");
+}
+
+int fail(const QString &message)
+{
+    std::fprintf(stderr, "scope-panel: %s\n", qUtf8Printable(message));
+    return 1;
 }
 
 } // namespace
@@ -58,39 +94,78 @@ int main(int argc, char *argv[])
     // which turns white text yellow. Grey smoothing is also cheaper to draw.
     if (!qEnvironmentVariableIsSet("QSG_DISTANCEFIELD_ANTIALIASING"))
         qputenv("QSG_DISTANCEFIELD_ANTIALIASING", "gray");
+    // If the program reading our output ends, carry on.
+    std::signal(SIGPIPE, SIG_IGN);
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL); // the target has OpenGL ES 2.0
 
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName("scope-panel");
     QGuiApplication::setApplicationVersion(SCOPE_VERSION);
 
-    QCommandLineParser parser;
-    parser.setApplicationDescription("Front panel of a simulated 2-channel oscilloscope.");
-    parser.addHelpOption();
-    parser.addVersionOption();
-    const QCommandLineOption glitch(
-        "glitch", "Add a one-sample spike of 3 x the amplitude to channel 1 once per second.");
-    parser.addOption(glitch);
-    parser.process(app);
+    const Options options = parseOptions(QGuiApplication::arguments());
+    if (!options.error.isEmpty())
+        return fail(options.error);
+    if (!options.helpText.isEmpty() || options.showVersion) {
+        std::fputs(options.showVersion ? "scope-panel " SCOPE_VERSION "\n"
+                                       : qUtf8Printable(options.helpText),
+                   stdout);
+        return 0;
+    }
 
+    QString logError;
+    if (!startLogging(options.logFile, &logError)) {
+        if (options.logFileChosen)
+            return fail(logError);
+        qCWarning(lcStartup).noquote() << logError << "- continuing without a log file";
+    }
+    logOptions(options);
     logPlatform();
+    logFixedSizes();
 
     // Declared before the engine, so the window is gone before the data it draws.
-    scope::FrontPanel panel(parser.isSet(glitch));
+    FrontPanel panel(options.glitch);
+    const SettingsLog settingsLog(*panel.settings());
+    PerformanceLog performance(panel.signalPath(), panel.frameCounter());
+
+    NonBlockingWriter standardOutput(STDOUT_FILENO);
+    StatsPublisher stats(*panel.settings(), panel.signalPath(), panel.frameCounter(),
+                         [&](const QByteArray &line) {
+                             return options.stats == StatsTarget::File
+                                 ? replaceFile(options.statsFile, line)
+                                 : standardOutput.write(line);
+                         });
+    if (options.stats == StatsTarget::File && !prepareFile(options.statsFile))
+        return fail("cannot write stats file " + options.statsFile);
+
+    SoakDriver soak(*panel.settings(), options.seed);
+    LeakInjector leak(options.leakKbPerMinute.value_or(0));
+
     QQmlApplicationEngine engine;
     engine.setInitialProperties({{"panel", QVariant::fromValue(&panel)}});
     engine.loadFromModule("ScopePanel", "Main");
     if (engine.rootObjects().isEmpty())
-        return 1;
+        return fail("the screen could not be loaded");
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
     if (!window)
-        return 1;
+        return fail("the screen has no window");
 
-    QObject::connect(window, &QQuickWindow::sceneGraphInitialized, window,
-                     [window] { logRendering(window); }, Qt::DirectConnection);
+    QObject::connect(window, &QQuickWindow::sceneGraphInitialized, window, [window, &stats] {
+        const QString renderer = logRendering(window);
+        QMetaObject::invokeMethod(&stats, [&stats, renderer] { stats.setRenderer(renderer); });
+    }, Qt::DirectConnection);
     panel.setWindow(window);
     panel.start();
+    performance.start();
+    if (options.stats != StatsTarget::Off)
+        stats.start();
+    if (options.soak)
+        soak.start();
+    if (options.leakKbPerMinute)
+        leak.start();
     // Shown only now, so the log cannot miss the start of rendering.
     window->show();
-    return QGuiApplication::exec();
+
+    const int code = QGuiApplication::exec();
+    qCInfo(lcStartup, "exiting with code %d", code);
+    return code;
 }

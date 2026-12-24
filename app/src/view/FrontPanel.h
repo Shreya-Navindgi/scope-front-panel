@@ -30,6 +30,9 @@ public:
     void start(); // starts the signal path; call once
     void setWindow(QQuickWindow *window);
 
+    SignalPath &signalPath() { return m_signalPath; }
+    FrameCounter &frameCounter() { return m_frameCounter; }
+
     // Read by the waveform item during sync only.
     LatestValue<DisplayFrame> &frames() { return m_signalPath.frames(); }
 

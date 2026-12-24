@@ -1,6 +1,6 @@
 # Architecture
 
-Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings and the application are built and tested. The stats output, soak driver, leak injector, logger and monitor are not. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
+Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings, the stats output, the soak and leak test modes, the logger and the application are built and tested. The monitor is not. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
 
 The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
 
@@ -47,9 +47,9 @@ Three facts shape the design:
 | QML UI | Settings, measurements, stats | Layout, touch controls, readouts. No signal processing | User changes to the settings model |
 | Frame counter | `QQuickWindow::frameSwapped` | Atomic increment | Frames since last read |
 | Stats publisher | Frame counter, acquisition counters, settings | Once per second, formats one line | stdout or status file; per-second log summary |
-| Soak driver (`--soak --seed`) | Seed | Seeded random setting change every 2–5 s | Changes to the settings model, each logged |
-| Leak injector (`--inject-leak`) | KB per minute | Allocates 4 KB blocks on schedule, writes to them, never frees | Deliberate memory growth |
-| Logger | Qt log messages, QML warnings | Adds timestamp, level and category | Log file |
+| Soak driver (`--soak --seed`) | Seed | Seeded random setting change every 2–5 s; always Run after Stop | Changes to the settings model, each logged |
+| Leak injector (`--inject-leak`) | KB per minute | Takes 4 KB pages from the kernel on schedule, writes to them, never frees | Deliberate memory growth |
+| Logger | Qt log messages, QML warnings | Adds timestamp, level, category and thread name | Log file; warnings also on stderr |
 
 ### 2.2 Resource monitor (Python + psutil)
 
@@ -206,15 +206,25 @@ Each channel always uses 1,600 vertices, and short records repeat their last poi
 
 - **Monitor launches the app:** one JSON line per second on stdout. No ports or clean-up.
 - **Monitor attaches to a running app:** stdout is not reachable, so the app replaces a one-line status file in memory-backed storage. It never grows.
+- Each line carries fps, `live`, run state, timebase, acquisitions/s, dropped blocks (a running total) and the renderer. The [README](../README.md#stats-line) lists the fields.
 - Lines carry a sequence number, so stale data is recorded as missing.
-- If the stdout pipe is full, the line is dropped. A stalled monitor must never block the GUI.
+- If the stdout pipe is full, the line is dropped. A stalled monitor must never block the GUI. The app opens its own non-blocking handle to the pipe, so other programs that share the pipe are not affected.
 - **Rejected:** a local socket, which adds connection handling for one line per second.
 
-### 5.5 Monitor
+### 5.5 Logging and test modes
+
+- **Log level:** nothing is logged per sample or per frame. Threads add durations to atomic timers, and the GUI thread writes one summary per second: average and maximum for generation, trigger search, decimation, measurement, frame interval and drawing.
+- **Overruns:** a block that starts more than 4.096 ms late is reported as a warning, as are dropped blocks. Lateness is the first sign that the CPU cannot keep up.
+- **Memory line:** every 10 s, from `/proc/self/smaps_rollup`. Reading it takes the GUI thread 1 to 3 ms on the PC.
+- **Leak:** pages come from `mmap`, not `malloc`, which could reuse memory the process already holds and hide the start of the leak. The amount follows elapsed time, so a late timer does not lower the rate.
+- **Soak:** eight kinds of change are equally likely. The step after Stop is always Run, or the panel would be stopped for about half of the run.
+
+### 5.6 Monitor
 
 - Samples are due at `t0 + k × interval` on a monotonic clock, so delays do not accumulate. Missed samples are recorded as gaps, never made up in a burst.
 - **100% CPU means one core.** Linux counts CPU time in 10 ms ticks, so a 1-second sample resolves 1% and a 100 ms sample only 10%.
 - The leak verdict uses USS, because RSS includes shared library pages.
+- **USS can jump without any allocation.** When another process loads the same libraries, their pages stop being unique to the app and leave USS; they return when it exits. One extra Qt test program moved 5 MB this way. No second Qt program may start or stop during a leak run, and the private dirty part of USS, which holds the leaked pages, is the cross-check.
 - Live-view history is capped at 60 s, which keeps the monitor's own memory bounded.
 - **Rejected for now:** C++. Python is quicker to test and analyse with. On the target, a small `/proc` reader will collect the same numbers.
 
@@ -225,18 +235,18 @@ Each channel always uses 1,600 vertices, and short records repeat their last poi
 | Buffer | Calculation | Bytes |
 |---|---|---:|
 | Ring buffers | 2 channels × 2,097,152 samples × 4 | 16,777,216 |
-| Display frames | 3 slots × (2 × 1,600 points × 4 + 64 header) | 38,592 |
+| Display frames | 3 slots and their control data | 38,720 |
 | Waveform vertices | 3 copies (CPU, staging, GPU) × 2 × 1,600 × 8 | 76,800 |
 | Graticule and marker | Allowance | 4,096 |
 | Sine table | 4,097 × 4 | 16,388 |
 | Noise table | 65,536 × 4 | 262,144 |
-| Measurements | 3 slots × 64 | 192 |
-| Settings snapshots | 2 readers × 3 slots × 128 | 768 |
+| Measurements | 3 slots and their control data | 320 |
+| Settings snapshots | 2 readers × (3 slots and control data) | 512 |
 | Log and stats buffers | Allowance | 8,192 |
 | Worker stacks | 2 × 256 KB | 524,288 |
 | **Total** | | **17,708,676 (16.9 MB)** |
 
-The three vertex copies are an assumption about Qt's internals.
+The app logs these sizes at start-up, apart from the two allowances and Qt's own vertex copies. The three vertex copies are an assumption about Qt's internals.
 
 **Whole system against 512 MB** (1 MB = 1,048,576 bytes):
 
@@ -314,7 +324,8 @@ Two earlier assumptions have been checked on the development PC:
 - **WSLg is not the target.** Its GPU differs, and EGLFS is not exercised. Frame pacing depends on the platform plugin: with `wayland`, the default here, the panel runs at 60 fps, but `xcb` does not wait for vsync and runs at 70 to 130 fps. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
-- **A small leak can hide at first** in memory the process already holds. Phase 3 checks measured growth against the injected rate before the 1-hour runs.
+- **A small leak needs a long run.** The app's own memory moves in steps of up to about 200 KB while settings change, as much as 50 KB/min leaks in 4 minutes. With `--soak --seed 42`, USS after the first minute grew by 52 KB/min with a 50 KB/min leak and by −6 KB/min without one, over 8 minutes on the PC. Over 3 minutes the same leak measured only 30 KB/min, because one step fell near the end.
+- **The wall clock is unreliable under WSL2.** It jumped ahead by 20 s in 8 minutes. The app times everything on the monotonic clock, but log timestamps are wall-clock times, so intervals between them can look too long. The monitor must also measure on the monotonic clock.
 
 ## 11. Settled choices
 

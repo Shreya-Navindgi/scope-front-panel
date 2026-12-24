@@ -16,6 +16,7 @@ endfunction()
 
 scope_add_test(tst_ringbuffer)
 scope_add_test(tst_latestvalue)
+scope_add_test(tst_stagetimer)
 
 # Qt itself is not built with ThreadSanitizer, so tests that synchronise
 # through Qt could report false races. Only the lock-free types run there.
@@ -26,6 +27,12 @@ if(NOT SCOPE_TSAN)
     scope_add_test(tst_decimator)
     scope_add_test(tst_measurements)
     scope_add_test(tst_settings)
+    scope_add_test(tst_options)
+    scope_add_test(tst_logger)
+    target_link_libraries(tst_logger PRIVATE Qt6::Qml)
+    scope_add_test(tst_stats)
+    scope_add_test(tst_soak)
+    scope_add_test(tst_leak)
     scope_add_test(tst_waveform)
     target_link_libraries(tst_waveform PRIVATE scope_ui)
     scope_add_test(tst_frontpanel)

@@ -14,7 +14,6 @@
 namespace scope {
 namespace {
 
-constexpr uint kWorkerStackSize = 256 * 1024;
 constexpr int kAcquisitionNice = 5; // yields to generation and drawing on one core
 
 } // namespace
@@ -39,6 +38,10 @@ protected:
         // the ones after it.
         Clock::time_point due = Clock::now();
         while (!m_path.m_stopGenerator.load(std::memory_order_relaxed)) {
+            const Clock::time_point started = Clock::now();
+            if (started - due > kBlockTime)
+                m_path.m_lateness.add(started - due);
+
             if (m_path.m_generatorSettings.update())
                 m_generator.apply(m_path.m_generatorSettings.value());
 
@@ -46,6 +49,7 @@ protected:
                 m_generator.generateBlock(m_path.m_buffers.writePointers());
                 m_path.m_buffers.publishBlock();
                 m_path.m_blockReady.release();
+                m_path.m_generationTime.add(Clock::now() - started);
             } else {
                 m_generator.skipBlock();
                 m_path.m_buffers.dropBlock();
@@ -86,7 +90,10 @@ protected:
                 return;
             if (m_path.m_acquisitionSettings.update())
                 m_path.m_acquisition.configure(m_path.m_acquisitionSettings.value());
+            const auto started = StageTimer::Clock::now();
             m_path.m_acquisition.process();
+            m_path.m_searchTime.add(StageTimer::Clock::now() - started
+                                    - m_path.m_processor.takeBusyTime());
         }
     }
 

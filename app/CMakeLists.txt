@@ -10,15 +10,35 @@ add_library(scope_core STATIC
     src/acquisition/SignalPath.h
     src/common/Constants.h
     src/common/LatestValue.h
+    src/common/LeakInjector.cpp
+    src/common/LeakInjector.h
+    src/common/Log.h
+    src/common/Logger.cpp
+    src/common/Logger.h
+    src/common/NonBlockingWriter.cpp
+    src/common/NonBlockingWriter.h
+    src/common/Options.cpp
+    src/common/Options.h
+    src/common/PerformanceLog.cpp
+    src/common/PerformanceLog.h
+    src/common/ProcessMemory.cpp
+    src/common/ProcessMemory.h
     src/common/RecordView.h
     src/common/Results.h
     src/common/Settings.h
+    src/common/StageTimer.h
+    src/common/StatsPublisher.cpp
+    src/common/StatsPublisher.h
     src/control/ChannelSettings.cpp
     src/control/ChannelSettings.h
     src/control/Format.cpp
     src/control/Format.h
+    src/control/SettingsLog.cpp
+    src/control/SettingsLog.h
     src/control/SettingsModel.cpp
     src/control/SettingsModel.h
+    src/control/SoakDriver.cpp
+    src/control/SoakDriver.h
     src/control/Steps.h
     src/processing/Decimator.cpp
     src/processing/Decimator.h
@@ -26,6 +46,7 @@ add_library(scope_core STATIC
     src/processing/Measurements.h
     src/processing/RecordProcessor.cpp
     src/processing/RecordProcessor.h
+    src/view/FrameCounter.h
 )
 target_include_directories(scope_core PUBLIC src)
 target_link_libraries(scope_core PUBLIC Qt6::Core)
@@ -59,7 +80,6 @@ qt_add_qml_module(scope_ui
         qml/Theme.qml
         qml/TriggerPopup.qml
     SOURCES
-        src/view/FrameCounter.h
         src/view/FrontPanel.cpp
         src/view/FrontPanel.h
         src/view/Readouts.cpp

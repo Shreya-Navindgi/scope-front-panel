@@ -132,7 +132,7 @@ stateDiagram-v2
 
 ## 5. One monitor sample
 
-What the monitor does at each sampling deadline, including late samples and the app exiting. Details: [Monitor](ARCHITECTURE.md#55-monitor).
+What the monitor does at each sampling deadline, including late samples and the app exiting. Details: [Monitor](ARCHITECTURE.md#56-monitor).
 
 ```mermaid
 sequenceDiagram

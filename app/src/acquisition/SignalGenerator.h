@@ -14,6 +14,9 @@ public:
     static constexpr float kGlitchFactor = 3.0f;    // spike / amplitude
     static constexpr std::uint32_t kGlitchPeriod = kSampleRate;
     static constexpr std::uint32_t kGlitchOffset = kGlitchPeriod / 2;
+    static constexpr std::uint32_t kTableSize = 4096;
+    static constexpr std::uint32_t kNoiseSize = 65536;
+    static constexpr std::size_t kTableBytes = (kTableSize + 1 + kNoiseSize) * sizeof(float);
 
     SignalGenerator();
 
@@ -28,9 +31,6 @@ public:
     void skipBlock();
 
 private:
-    static constexpr std::uint32_t kTableSize = 4096;
-    static constexpr std::uint32_t kNoiseSize = 65536;
-
     void generateSine(std::size_t channel, float *out) const;
     void generateSquare(std::size_t channel, float *out) const;
     void addNoise(std::size_t channel, float *out);

@@ -1,4 +1,5 @@
 #include "control/Format.h"
+#include "control/SettingsLog.h"
 #include "control/SettingsModel.h"
 
 #include <QSignalSpy>
@@ -182,6 +183,25 @@ private slots:
         QCOMPARE(g.channels[1].frequencyIndex, std::uint8_t(9));
         QCOMPARE(g.channels[1].amplitude, 0.05f);
         QVERIFY(!model.generatorSettings(false).glitch);
+    }
+
+    void changesAreLogged()
+    {
+        SettingsModel model;
+        SettingsLog log(model);
+        QTest::ignoreMessage(QtInfoMsg, "timebase: 1 ms/div (record 10000 samples, 1600 points) -> "
+                                        "10 \u00b5s/div (record 100 samples, 100 points)");
+        model.setTimebaseIndex(0);
+        QTest::ignoreMessage(QtInfoMsg, "CH2 signal: Square -> Noisy");
+        model.channel2()->setSignalType(int(SignalType::NoisySine));
+
+        // One action, two changes: the level is limited to the new scale.
+        model.setTriggerLevel(3.0);
+        QTest::ignoreMessage(QtInfoMsg, "CH1 scale: 1 V/div -> 500 mV/div");
+        QTest::ignoreMessage(QtInfoMsg, "trigger level: 3.00 V -> 2.00 V");
+        model.channel1()->stepVoltsPerDiv(-1);
+        QTest::ignoreMessage(QtInfoMsg, "run state: running -> stopped");
+        model.setRunning(false);
     }
 
     void numberFormat_data()
