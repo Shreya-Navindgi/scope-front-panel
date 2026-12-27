@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor report: run1-normal</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; color: #191919; background: #fff; max-width: 1000px;
+       margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+.verdict { border-left: 6px solid; padding: .6rem 1rem; background: #f9f9f9; }
+.verdict strong { font-size: 1.3rem; } .pass { border-color: #0aac23; } .fail { border-color: #dc3c3d; }
+.none { border-color: #fbb315; }
+.table { overflow-x: auto; } table { border-collapse: collapse; }
+th, td { text-align: right; padding: .3rem .8rem; border-bottom: 1px solid #e7e7e7;
+         font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child, .events td, .events th { text-align: left; }
+th { color: #666; font-weight: 600; } img { max-width: 100%; height: auto; } .note { color: #666; }
+</style>
+</head>
+<body>
+<h1>Monitor report: run1-normal</h1>
+<h2>Memory growth</h2>
+<p class='verdict pass'><strong>✓ PASS</strong><br>After warm-up, memory (USS) changed by <b>+2.1 KB per minute</b>. The limit is 20.<br>Cross-check with private dirty memory: +2.1 KB per minute.</p><p class=note>The largest single step was -128 KB at 43:35. Without it, the rate would be +5.0 KB per minute. The verdict uses all data.</p>
+<h2>Over time</h2>
+<img src="charts.png" alt="CPU, memory and frame rate over time. The tables below give the main values.">
+<h2>CPU and frame rate</h2>
+<div class=table><table><thead><tr><th></th><th>Minimum</th><th>Mean</th><th>95th percentile</th><th>Maximum</th></tr></thead><tbody><tr><td>Process CPU, % of one core</td><td>1.0</td><td>19.3</td><td>27.0</td><td>87.4</td></tr><tr><td>Frame rate in live seconds, fps</td><td>57.0</td><td>59.7</td><td>61.0</td><td>63.0</td></tr></tbody></table></div>
+<p>1879 of 1879 live seconds (100.0%) had at least 30 fps. The target is 99%: met.</p>
+<div class=table><table><thead><tr><th>Thread, % of one core</th><th>Mean</th><th>Maximum</th></tr></thead><tbody><tr><td>QSGRenderThread</td><td>11.3</td><td>29.0</td></tr><tr><td>WaylandEventThr</td><td>2.4</td><td>6.0</td></tr><tr><td>SignalGen</td><td>2.4</td><td>6.0</td></tr><tr><td>scope-panel</td><td>2.0</td><td>83.4</td></tr><tr><td>Acquisition</td><td>1.3</td><td>5.0</td></tr></tbody></table></div>
+<p class="note">Threads with the same name are added up. Those below 0.05% are left out.</p>
+<h2>Memory</h2>
+<div class=table><table><thead><tr><th>MB</th><th>Start (0:00)</th><th>After warm-up (5:00)</th><th>Peak USS (41:31)</th><th>End (59:59)</th></tr></thead><tbody><tr><td>USS</td><td>3.5</td><td>160.7</td><td>160.9</td><td>160.8</td></tr><tr><td>Private dirty</td><td>0.6</td><td>75.6</td><td>75.9</td><td>75.8</td></tr><tr><td>PSS</td><td>3.6</td><td>185.4</td><td>185.6</td><td>185.6</td></tr><tr><td>RSS</td><td>4.5</td><td>214.8</td><td>215.1</td><td>215.0</td></tr></tbody></table></div>
+<p class="note">Times are minutes:seconds since the start of monitoring. If the monitor launched the app, the start
+is before the app has loaded.</p>
+<h2>Events</h2>
+<p>No sample was late or missed.</p><div class=events><div class=table><table><thead><tr><th>Time</th><th>Clock (UTC)</th><th>Event</th><th>Details</th></tr></thead><tbody><tr><td>60:00</td><td>2026-12-26T16:46:09.677Z</td><td>end</td><td>Planned duration reached; app stopped by the monitor</td></tr></tbody></table></div></div>
+<h2>The monitor itself</h2>
+<p>The monitor used 0.47% of one core while sampling. The target is less than 2% at 1-second sampling: met. Its memory (USS) was 14.2 MB at the start, 14.4 MB at the end and 14.4 MB at its peak.</p>
+<h2>Run</h2>
+<div class=table><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Samples</td><td>3600</td></tr><tr><td>Interval</td><td>1 s</td></tr><tr><td>Length</td><td>59:59</td></tr><tr><td>Warm-up</td><td>5:00</td></tr><tr><td>App</td><td>/home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --log runs/run1-normal/app.log</td></tr></tbody></table></div>
+<pre>CPU: Intel(R) Core(TM) 5 315
+Cores: 6 physical, 6 logical
+RAM: 7662 MB
+GPU renderer: D3D12 (Intel(R) Graphics)
+OS: Ubuntu 24.04.5 LTS, kernel 6.18.58.1-microsoft-standard-WSL2
+Qt: 6.8.3
+Python: 3.12.3, psutil 7.2.2
+</pre>
+<p class="note">Data: <a href="samples.csv">samples.csv</a>, <a href="threads.csv">threads.csv</a>.
+1 MB is 1,048,576 bytes.</p>
+</body>
+</html>

@@ -1,0 +1,1 @@
+/home/shreya_navindgi/build/monitor-venv/bin/python3.12 /home/shreya_navindgi/build/monitor-venv/bin/monitor --duration 60m --interval 1s --out runs/run1-normal/ -- env GALLIUM_DRIVER=d3d12 QT_WAYLAND_DISABLE_WINDOWDECORATION=1 /home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --log runs/run1-normal/app.log

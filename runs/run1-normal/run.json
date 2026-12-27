@@ -1,0 +1,36 @@
+{
+  "config": {
+    "duration_s": 3600.0,
+    "interval_s": 1.0,
+    "warmup_s": 300.0,
+    "leak_threshold_kb_min": 20
+  },
+  "started": "2026-12-26T15:44:42.071Z",
+  "pid": 261163,
+  "end": {
+    "reason": "duration reached",
+    "exit_code": null,
+    "signal": null,
+    "by_itself": false,
+    "text": "Planned duration reached; app stopped by the monitor"
+  },
+  "samples": 3600,
+  "late": 0,
+  "missed": 0,
+  "events": [
+    {
+      "t_s": 3600.019,
+      "timestamp": "2026-12-26T16:46:09.677Z",
+      "kind": "end",
+      "text": "Planned duration reached; app stopped by the monitor"
+    }
+  ],
+  "events_not_listed": 0,
+  "own": {
+    "cpu_pct": 0.473,
+    "uss_start_kb": 14580,
+    "uss_end_kb": 14728,
+    "uss_peak_kb": 14728
+  },
+  "target_command": "/home/shreya_navindgi/build/scope/app/scope-panel --soak --seed 42 --log runs/run1-normal/app.log"
+}

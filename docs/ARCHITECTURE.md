@@ -1,6 +1,6 @@
 # Architecture
 
-Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings, the stats output, the soak and leak test modes, the logger, the application and the monitor are built and tested. The 1-hour runs have not been done yet. Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
+Design of the real-time oscilloscope front panel and its CPU and memory monitor. The signal core (sections 3.3 and 4), the display (5.1 to 5.3), the settings, the stats output, the soak and leak test modes, the logger, the application and the monitor are built and tested. The results of the 1-hour runs are in [PERFORMANCE.md](PERFORMANCE.md). Buffer sizes and data rates below are calculated, while CPU and target memory figures are estimates and are labelled that way.
 
 The diagrams are in [DIAGRAMS.md](DIAGRAMS.md).
 
@@ -326,6 +326,7 @@ Two earlier assumptions have been checked on the development PC:
 - **WSLg is not the target.** Its GPU differs, and EGLFS is not exercised. Frame pacing depends on the platform plugin: with `wayland`, the default here, the panel runs at 60 fps, but `xcb` does not wait for vsync and runs at 70 to 130 fps. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
+- **Noise can make the frequency readout too high.** On a noisy sine, extra crossings may be counted: 1.446 kHz was seen on a 1 kHz sine. The ±1% requirement applies only to clean signals.
 - **A small leak needs a long run.** The app's own memory moves in steps while settings change, and a straight-line fit cannot tell a step from growth. Most are below 200 KB.
 - **One step is much larger: 1.6 MB from Qt's window frame.** On a Wayland desktop, Qt draws the title bar and borders into a picture as large as the window (806 × 513 pixels × 4 bytes = 1,653,912 bytes). When it redraws the frame, it creates the new picture before it frees the old one, so one later redraw can extend the heap by a second picture. This was found by tracing the heap extension to `QWaylandAbstractDecoration::contentImage()`. None of our code is involved.
   - **It happens at most once.** With about 100 forced redraws, Qt alternated between the same two memory blocks and memory did not grow.

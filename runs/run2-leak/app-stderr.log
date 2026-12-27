@@ -1,0 +1,49 @@
+libEGL warning: failed to get driver name for fd -1
+
+libEGL warning: MESA-LOADER: failed to retrieve device information
+
+libEGL warning: failed to get driver name for fd -1
+
+scope-panel: WARN scope.signal: 19 blocks generated more than one block late, at worst 23.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 6.0 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.1 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.7 ms
+scope-panel: WARN scope.signal: 5 blocks generated more than one block late, at worst 21.0 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.1 ms
+scope-panel: WARN scope.signal: 4 blocks generated more than one block late, at worst 7.3 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.3 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.2 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.7 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.6 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.6 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.7 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.3 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 8.2 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 7.4 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 7.6 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 4.3 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.4 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 4.5 ms
+scope-panel: WARN scope.signal: 3 blocks generated more than one block late, at worst 9.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 6.8 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.8 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 7.6 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 8.6 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.4 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 7.0 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.5 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 9.8 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.2 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.6 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.7 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 5.4 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.8 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 9.5 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 11.6 ms
+scope-panel: WARN scope.signal: 2 blocks generated more than one block late, at worst 9.9 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.1 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 6.0 ms
+scope-panel: WARN scope.signal: 1 blocks generated more than one block late, at worst 4.2 ms
