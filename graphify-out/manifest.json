@@ -12,9 +12,9 @@
     "semantic_hash": "fec02c2d0dbeddbe686bf3ed06db33d7"
   },
   ".claude/settings.json": {
-    "mtime": 1798037523.1370454,
-    "seen": 1798048822.9679532,
-    "ast_hash": "181f038773d58584f1d06f06dea43a28",
+    "mtime": 1798469226.6432612,
+    "seen": 1798469291.5539105,
+    "ast_hash": "ef5202995c88470f3c05ae93ca017200",
     "semantic_hash": ""
   },
   "openspec/config.yaml": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798370102.7737129,
-    "seen": 1798370123.9101496,
-    "ast_hash": "b06c955f3d0667a654f461e4039d9212",
+    "mtime": 1798469267.7334826,
+    "seen": 1798469291.5540118,
+    "ast_hash": "e8969d4963d1c9fd6fc0d9879b2789bc",
     "semantic_hash": ""
   },
   "app/CMakeLists.txt": {
@@ -1125,6 +1125,18 @@
     "mtime": 1798370140.2886028,
     "seen": 1798370160.7379704,
     "ast_hash": "0e2d1581b4aeb623fae8f4057d36dcf6",
+    "semantic_hash": ""
+  },
+  "tools/convo_log.py": {
+    "mtime": 1798469226.5397573,
+    "seen": 1798469291.5540087,
+    "ast_hash": "ab09d3271db264f2c756c330f6a14fd3",
+    "semantic_hash": ""
+  },
+  "convo/README.md": {
+    "mtime": 1798471600.4214509,
+    "seen": 1798471620.3113546,
+    "ast_hash": "5915335fdc1947d33d619681bc94777d",
     "semantic_hash": ""
   }
 }

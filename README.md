@@ -10,6 +10,7 @@ A real-time front panel for a simulated 2-channel oscilloscope, designed for a s
 - [Performance](docs/PERFORMANCE.md): results of the 1-hour runs
 - [1-hour normal run](runs/run1-normal/): PASS, memory growth of 2.1 KB/min
 - [1-hour leak run](runs/run2-leak/): FAIL as intended, 52.6 KB/min measured with 50 injected
+- [Conversations](convo/): how this project was built with Claude Code
 - [Trial run](runs/trial-10min/): 10 minutes with a leak injected on purpose
 - [Check run](runs/no-leak-20min/): 20 minutes without a leak
 
@@ -270,3 +271,7 @@ ctest --preset tsan
 | `tst_soak` | Same changes for the same seed, 2 to 5 s apart, and every step a real change |
 | `tst_leak` | The requested rate, late timers, and growth visible in the process's memory |
 | `tst_signalpath` | The real threads: names, priority, sample rate, results, clean shutdown |
+
+## Conversation log
+
+[convo/](convo/) holds the Claude Code conversations of this project as Markdown, one file per session. A hook in [.claude/settings.json](.claude/settings.json) runs [tools/convo_log.py](tools/convo_log.py) after every response and at the end of a session, so the current file stays up to date. Text that looks like a secret is hidden, but check the files before committing them. [convo/README.md](convo/README.md) describes the format and how to export older sessions.
