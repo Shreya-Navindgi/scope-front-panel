@@ -120,3 +120,14 @@ The review accepted the phase without further changes.
 **Found while writing them**
 
 - With Qt's software renderer, the controls and readouts appear but the waveform does not. A target without a GPU needs a second drawing path, which is not built.
+
+## One-core run (29 December 2026)
+
+**Added**
+
+- [Run 3](../runs/run3-one-core/), with the panel tied to one CPU core: PASS, +4.7 KB/min, at least 53.8 fps in every live second, no dropped blocks
+- Its results in [PERFORMANCE.md](PERFORMANCE.md), in place of the note that this run was missing
+
+**Changed because of its results**
+
+- Memory moved in a wider band than in run 1 (456 KB instead of 292 KB). The threshold stays at 20 KB/min, but its safety margin is now given as 1.6 times instead of 2.5 times.

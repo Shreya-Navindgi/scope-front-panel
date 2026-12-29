@@ -2,7 +2,7 @@
 
 A real-time front panel for a simulated 2-channel oscilloscope, designed for a single-core ARM Cortex-A8 with 512 MB of RAM, and a tool that monitors its CPU and memory use.
 
-**Status:** the front panel runs, with live waveforms, controls, measurements, a once-per-second stats line, a log file, and soak and leak test modes. The monitor records CPU, memory and frame rate for up to an hour and reports whether memory grows. Both 1-hour test runs are done: the normal run passed the memory check, and the run with a leak on purpose failed it, as intended.
+**Status:** the front panel runs, with live waveforms, controls, measurements, a once-per-second stats line, a log file, and soak and leak test modes. The monitor records CPU, memory and frame rate for up to an hour and reports whether memory grows. All three 1-hour test runs are done: the normal run and the run on one CPU core passed the memory check, and the run with a leak on purpose failed it, as intended.
 
 - [Architecture](docs/ARCHITECTURE.md): components, threads, memory budget and data rates
 - [Diagrams](docs/DIAGRAMS.md)
@@ -12,6 +12,7 @@ A real-time front panel for a simulated 2-channel oscilloscope, designed for a s
 - [Changelog](docs/CHANGELOG.md): what was built and changed in each phase
 - [1-hour normal run](runs/run1-normal/): PASS, memory growth of 2.1 KB/min
 - [1-hour leak run](runs/run2-leak/): FAIL as intended, 52.6 KB/min measured with 50 injected
+- [1-hour run on one core](runs/run3-one-core/): PASS, memory growth of 4.7 KB/min, at least 53.8 fps
 - [Conversations](convo/): how this project was built with Claude Code
 - [Trial run](runs/trial-10min/): 10 minutes with a leak injected on purpose
 - [Check run](runs/no-leak-20min/): 20 minutes without a leak
@@ -189,7 +190,7 @@ The run ends after the duration, on Ctrl+C, or when the panel exits. A panel tha
 | `--log <FILE>` | Log file (default `monitor.log` in the results folder) |
 | `--no-live` | No live view |
 
-For the 1-hour runs, give the panel `--log` with the same folder, so that its log is kept with the results. These are the commands of the two recorded runs. To repeat them, change the folder names, because the monitor refuses a folder that already has a run in it:
+For the 1-hour runs, give the panel `--log` with the same folder, so that its log is kept with the results. These are the commands of the three recorded runs. To repeat them, change the folder names, because the monitor refuses a folder that already has a run in it:
 
 ```bash
 monitor --duration 60m --interval 1s --out runs/run1-normal/ -- \
@@ -199,7 +200,13 @@ monitor --duration 60m --interval 1s --out runs/run1-normal/ -- \
 monitor --duration 60m --interval 1s --out runs/run2-leak/ -- \
     env GALLIUM_DRIVER=d3d12 QT_WAYLAND_DISABLE_WINDOWDECORATION=1 \
     ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50 --log runs/run2-leak/app.log
+
+monitor --duration 60m --interval 1s --out runs/run3-one-core/ -- \
+    env GALLIUM_DRIVER=d3d12 QT_WAYLAND_DISABLE_WINDOWDECORATION=1 taskset -c 0 \
+    ~/build/scope/app/scope-panel --soak --seed 42 --log runs/run3-one-core/app.log
 ```
+
+In the third command, `taskset -c 0` keeps the panel on one CPU core, as on the target.
 
 `QT_WAYLAND_DISABLE_WINDOWDECORATION=1` turns off Qt's window frame, which can add a one-time 1.6 MB memory step and cause a false FAIL ([details](docs/ARCHITECTURE.md#10-limitations)).
 

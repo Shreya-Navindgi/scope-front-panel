@@ -1,17 +1,17 @@
-# Graph Report - scope-front-panel  (2026-12-28)
+# Graph Report - scope-front-panel  (2026-12-29)
 
 ## Corpus Check
-- 168 files · ~74,885 words
+- 169 files · ~76,233 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 34 file(s) not represented in the graph (top: .log 12, .qml 9, .csv 8)
+- Unclassified: 39 file(s) not represented in the graph (top: .log 15, .csv 10, .qml 9)
 
 ## Summary
-- 2380 nodes · 3958 edges · 134 communities (119 shown, 15 thin omitted)
+- 2381 nodes · 3959 edges · 137 communities (117 shown, 20 thin omitted)
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 532 edges (avg confidence: 0.87)
 - Token cost: 117,817 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b71745be`
+- Built from commit: `6b688846`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -51,11 +51,11 @@
 - LeakInjector
 - Decisions
 - ADDED Requirements
-- tst_stats.cpp
 - Requirements
 - .apply
 - main.cpp
 - StageTimer
+- qttest
 - analysis.py
 - RecordProcessor
 - Design
@@ -91,14 +91,13 @@
 - StatsTest
 - ADDED Requirements
 - Requirements
-- measure
+- .runsInRealTime
 - Format.cpp
-- PlotNode
+- LeakInjector
 - ADDED Requirements
-- Decisions
+- FrontPanel.cpp
 - Requirements
 - SettingsLog
-- export
 - Requirements
 - StatsSample
 - SoakDriver
@@ -116,19 +115,18 @@
 - Requirements
 - Proposal
 - Decisions
-- RingBufferTest
+- NonBlockingWriter
 - ProcessMemory
 - SignalPath.cpp
 - ADDED Requirements
 - Requirements
 - ADDED Requirements
 - SettingsTypes.h
-- .update
+- StatsPublisher.cpp
 - machine.py
 - Requirements
 - Requirement: Known leak rate
 - Requirement: Known leak rate
-- Diagrams
 - Requirement: Flag values
 - Monitor
 - Proposal
@@ -136,9 +134,10 @@
 - Tasks
 - ChannelMeasurement
 - Claude Code conversations
-- Design
+- OptionsTest
 - Deployment
 - Diagrams
+- LiveTracker
 - scope-monitor
 - Proposal
 - Tasks
@@ -177,10 +176,10 @@
 - **Samples-to-Pixels Waveform Pipeline** — docs_task_signal_generator, docs_task_ring_buffer, docs_task_acquisition, docs_task_decimator, docs_task_waveform_item [EXTRACTED 1.00]
 - **Leak Detection Validation** — docs_task_leak_injector, docs_task_run_1_normal, docs_task_run_2_leak, docs_task_memory_growth_rate, docs_task_trust_your_tools [INFERRED 0.95]
 
-## Communities (134 total, 15 thin omitted)
+## Communities (137 total, 20 thin omitted)
 
 ### Community 0 - "Readouts"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (9): ChannelReadout, frequency, vpp, vrms, Readouts, m_channels, m_frameRate, m_framesAtStart (+1 more)
 
 ### Community 1 - "Candidate Tasks — Real-Time Oscilloscope Front Panel with CPU & Memory Monitor"
@@ -188,19 +187,19 @@ Cohesion: 0.06
 Nodes (69): Oscilloscope Front Panel + CPU & Memory Monitor — Execution Checklist, Checklist: Task 1 — Architecture & Design, Checklist: Task 3 — CPU & Memory Monitor, Checklist: Task 5 — Documentation, Diagrams & Logs, Checklist: Before the Final Review, Checklist: Task 2 — Front Panel App, Checklist: Fastest/Slowest Timebase Screenshots with --glitch, Checklist: Logging (+61 more)
 
 ### Community 2 - "SignalPath"
-Cohesion: 0.06
-Nodes (20): SignalPath, kWorkerStackSize, m_acquisition, m_acquisitionSettings, m_acquisitionThread, m_blockReady, m_buffers, m_elapsedBlocks (+12 more)
+Cohesion: 0.09
+Nodes (16): SignalPath, kWorkerStackSize, m_acquisition, m_acquisitionSettings, m_acquisitionThread, m_blockReady, m_buffers, m_elapsedBlocks (+8 more)
 
 ### Community 3 - "Architecture"
 Cohesion: 0.09
 Nodes (23): 10. Limitations, 11. Settled choices, 1. Platforms, 2.1 Front panel app (C++17 / QML), 2.2 Resource monitor (Python + psutil), 2. Components, 4.1 Signal generator, 4.2 Trigger (+15 more)
 
 ### Community 4 - "convo_log.py"
-Cohesion: 0.18
-Nodes (13): background_note(), both_clocks(), hide_secrets(), outside_code(), parse_time(), quote(), read_events(), render() (+5 more)
+Cohesion: 0.13
+Nodes (17): background_note(), both_clocks(), export(), hide_secrets(), main(), outside_code(), parse_time(), quote() (+9 more)
 
 ### Community 5 - "ChannelSettings"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (10): ChannelSettings, m_amplitudeIndex, m_enabled, m_frequencyIndex, m_signalType, m_voltsPerDivIndex, ChannelSettings::signalTypeNames(), ChannelSettings::voltsPerDiv() (+2 more)
 
 ### Community 6 - "SignalGenerator"
@@ -208,39 +207,39 @@ Cohesion: 0.07
 Nodes (20): SignalGenerator::skipBlock(), SignalGenerator, kGlitchFactor, kGlitchOffset, kGlitchPeriod, kNoiseFraction, kNoiseSize, kTableBytes (+12 more)
 
 ### Community 7 - "DisplayFrame"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (11): DisplayFrame, columnPairs, pointCount, points, recordLength, sequence, timebaseIndex, triggered (+3 more)
 
 ### Community 8 - "ShapeNode"
-Cohesion: 0.13
-Nodes (5): ShapeNode, m_geometry, m_material, m_visible, WaveformItem::WaveformItem()
+Cohesion: 0.07
+Nodes (14): PlotNode, axes, drawnRevision, grid, kGridLines, markerArrow, markerEdge, markerLine (+6 more)
 
 ### Community 9 - "ADDED Requirements"
 Cohesion: 0.07
 Nodes (26): ADDED Requirements, Purpose, Requirement: Auto mode, Requirement: Edge trigger at the set level, Requirement: Hold-off, Requirement: Normal mode, Requirement: Record length follows the timebase, Requirement: Records contain no breaks (+18 more)
 
 ### Community 12 - "RingBuffer"
-Cohesion: 0.18
-Nodes (5): RingBuffer, kMask, m_data, m_head, m_tail
+Cohesion: 0.11
+Nodes (6): RingBuffer, kMask, m_data, m_head, m_tail, RingBufferTest
 
 ### Community 13 - "Acquisition"
 Cohesion: 0.07
-Nodes (30): Acquisition, m_acquisitions, m_collecting, m_earliestFreeRun, m_earliestTrigger, m_historyStart, m_length, m_position (+22 more)
+Nodes (29): Acquisition, m_acquisitions, m_collecting, m_earliestFreeRun, m_earliestTrigger, m_historyStart, m_length, m_position (+21 more)
 
 ### Community 14 - "DecimatorTest"
 Cohesion: 0.17
 Nodes (3): decimate(), DecimatorTest, RecordView
 
 ### Community 15 - "Bench"
-Cohesion: 0.10
-Nodes (13): AcquisitionState, Armed, Auto, Stopped, Triggered, RecordSink, Bench, acquisition (+5 more)
+Cohesion: 0.11
+Nodes (12): AcquisitionState, Armed, Auto, Stopped, Triggered, RecordSink, Bench, acquisition (+4 more)
 
 ### Community 16 - "Requirements"
 Cohesion: 0.07
 Nodes (26): Purpose, Requirement: Auto mode, Requirement: Edge trigger at the set level, Requirement: Hold-off, Requirement: Normal mode, Requirement: Record length follows the timebase, Requirement: Records contain no breaks, Requirement: Run and Stop (+18 more)
 
 ### Community 17 - "FrontPanelTest"
-Cohesion: 0.12
+Cohesion: 0.14
 Nodes (4): FrontPanelTest, m_engine, m_window, std
 
 ### Community 18 - "AcquisitionTest"
@@ -248,11 +247,11 @@ Cohesion: 0.08
 Nodes (13): AcquisitionTest, Captured, beforeCentre, centre, consecutive, firstSample, length, start (+5 more)
 
 ### Community 19 - "ChannelBuffers"
-Cohesion: 0.14
-Nodes (7): ChannelBuffers, m_breakCount, m_breakIndex, m_breakPending, m_breaksSeen, m_droppedBlocks, m_rings
+Cohesion: 0.12
+Nodes (9): Acquisition::releaseOldSamples(), ChannelBuffers, m_breakCount, m_breakIndex, m_breakPending, m_breaksSeen, m_droppedBlocks, m_rings (+1 more)
 
 ### Community 20 - "cli.py"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (16): _duration(), _interval(), main(), Options, parse_arguments(), parse_time(), _threshold(), refused() (+8 more)
 
 ### Community 21 - "SettingsModel"
@@ -264,16 +263,16 @@ Cohesion: 0.05
 Nodes (34): EdgeTrigger, m_level, m_primed, m_rearmLevel, m_sign, AcquisitionSettings, edge, mode (+26 more)
 
 ### Community 23 - "Acquisition.cpp"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (3): Acquisition::Acquisition(), Acquisition::process(), Acquisition::restart()
 
 ### Community 24 - "FrontPanel"
-Cohesion: 0.09
-Nodes (17): FrontPanel::checkForFrame(), FrontPanel::onFrameShown(), FrontPanel::onRunningChanged(), FrontPanel::pollResults(), FrontPanel::requestFrame(), FrontPanel::start(), FrontPanel, FrontPanel (+9 more)
+Cohesion: 0.10
+Nodes (12): FrontPanel::checkForFrame(), FrontPanel::start(), FrontPanel, m_frameCounter, m_frameRateTimer, m_glitch, m_readouts, m_resultTimer (+4 more)
 
 ### Community 25 - "Options"
-Cohesion: 0.07
-Nodes (18): Options, error, glitch, helpText, leakKbPerMinute, logFile, logFileChosen, seed (+10 more)
+Cohesion: 0.09
+Nodes (17): Options, error, glitch, helpText, leakKbPerMinute, logFile, logFileChosen, seed (+9 more)
 
 ### Community 27 - "ADDED Requirements"
 Cohesion: 0.11
@@ -284,7 +283,7 @@ Cohesion: 0.11
 Nodes (17): Purpose, Requirement: Glitch injection, Requirement: Identifiable generator thread, Requirement: Independent signal settings per channel, Requirement: Preset frequencies without drift, Requirement: Two channels paced to real time, Requirements, Scenario: Amplitude out of range (+9 more)
 
 ### Community 29 - "LatestValue"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (7): LatestValue, kFresh, kIndex, m_back, m_front, m_middle, m_slots
 
 ### Community 30 - "ADDED Requirements"
@@ -296,35 +295,31 @@ Cohesion: 0.12
 Nodes (15): Purpose, Requirement: Dropped blocks keep channels aligned, Requirement: Empty and full are distinguished, Requirement: Fixed memory, Requirement: Samples arrive intact and in order, Requirements, sample-buffering Specification, Scenario: Buffer wraparound (+7 more)
 
 ### Community 32 - "LeakInjector"
-Cohesion: 0.09
-Nodes (10): LeakInjector::start(), LeakInjector, LeakInjector::LeakInjector(), m_elapsed, m_kbPerMinute, m_leaked, m_nextLogMs, m_timer (+2 more)
+Cohesion: 0.14
+Nodes (3): LeakInjector::start(), LeakInjector::LeakInjector(), LeakTest
 
 ### Community 33 - "Decisions"
-Cohesion: 0.08
-Nodes (23): 1. Layout and build, 2. Ring buffer: one per channel, joined by a pair, 3. 64-bit positions inside acquisition, 4. Generator, 5. Trigger and acquisition, 6. Decimator output, 7. Measurements, 8. Hand-offs and threads (+15 more)
+Cohesion: 0.13
+Nodes (14): 1. Layout and build, 2. Ring buffer: one per channel, joined by a pair, 3. 64-bit positions inside acquisition, 4. Generator, 5. Trigger and acquisition, 6. Decimator output, 7. Measurements, 8. Hand-offs and threads (+6 more)
 
 ### Community 34 - "ADDED Requirements"
 Cohesion: 0.13
 Nodes (14): ADDED Requirements, Purpose, Requirement: Accurate on clean signals, Requirement: Full-resolution input, Requirement: Limited update rate, Requirement: No reading without two periods, Scenario: Constant signal, Scenario: Exactly two periods (+6 more)
-
-### Community 35 - "tst_stats.cpp"
-Cohesion: 0.13
-Nodes (6): NonBlockingWriter, m_descriptor, m_isSocket, m_owned, m_rest, QByteArray
 
 ### Community 36 - "Requirements"
 Cohesion: 0.13
 Nodes (14): Purpose, Requirement: Accurate on clean signals, Requirement: Full-resolution input, Requirement: Limited update rate, Requirement: No reading without two periods, Requirements, Scenario: Constant signal, Scenario: Exactly two periods (+6 more)
 
 ### Community 37 - ".apply"
-Cohesion: 0.20
-Nodes (3): LiveTracker::liveNow(), otherThan(), SoakDriver::SoakDriver()
+Cohesion: 0.15
+Nodes (5): LiveTracker::liveNow(), describeSettings(), SettingsLog::SettingsLog(), otherThan(), SoakDriver::SoakDriver()
 
 ### Community 38 - "main.cpp"
-Cohesion: 0.12
+Cohesion: 0.19
 Nodes (6): fail(), logOptions(), logPlatform(), logRendering(), main(), QQuickWindow
 
 ### Community 39 - "StageTimer"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (10): PerformanceLog::logSummary(), describe(), StageTimer, m_count, m_maximum, m_sum, Summary, averageUs (+2 more)
 
 ### Community 41 - "analysis.py"
@@ -336,8 +331,8 @@ Cohesion: 0.11
 Nodes (13): RecordProcessor, decimationTime, frames, m_busyTime, m_lastInput, m_lastOutput, m_nextMeasurement, m_sequence (+5 more)
 
 ### Community 43 - "Design"
-Cohesion: 0.18
-Nodes (10): Components, Context, Data rates, Design, Front panel app, Goals / Non-Goals, Memory budget, Migration Plan (+2 more)
+Cohesion: 0.05
+Nodes (36): 1. Components, 2. One displayed frame, 3. Threads and ownership, 4. Acquisition states, 5. One monitor sample, Components, Context, D9. Frame rate means "is the display keeping up" (+28 more)
 
 ### Community 44 - "Run"
 Cohesion: 0.10
@@ -373,7 +368,7 @@ Nodes (19): ADDED Requirements, Purpose, Requirement: Constant drawing size, Req
 
 ### Community 52 - "FrameCounter"
 Cohesion: 0.15
-Nodes (8): PerformanceLog::PerformanceLog(), FrameCounter, m_drawing, m_drawingStart, m_frames, m_interval, m_lastFrame, m_running
+Nodes (7): FrameCounter, m_drawing, m_drawingStart, m_frames, m_interval, m_lastFrame, m_running
 
 ### Community 53 - "Panel: `app.log`"
 Cohesion: 0.14
@@ -404,35 +399,35 @@ Cohesion: 0.33
 Nodes (5): 1. Architecture document, 2. Diagrams document, 3. Review readiness, Tasks, Workflow follow-up
 
 ### Community 60 - "StatsPublisher"
-Cohesion: 0.08
-Nodes (21): LiveTracker::endPeriod(), StatsPublisher::publish(), StatsPublisher::start(), formatStats(), LiveTracker, LiveTracker::LiveTracker(), m_live, public (+13 more)
+Cohesion: 0.11
+Nodes (10): StatsPublisher, m_acquisitionsAtStart, m_framesAtStart, m_live, m_period, m_renderer, m_sequence, m_timer (+2 more)
 
 ### Community 62 - "StatsReader"
-Cohesion: 0.14
-Nodes (14): AppStats, _number(), parse_line(), StatsFile, StatsReader, line(), test_endless_line_is_not_kept(), test_file_from_an_earlier_run() (+6 more)
+Cohesion: 0.15
+Nodes (13): _number(), parse_line(), StatsFile, StatsReader, line(), test_endless_line_is_not_kept(), test_file_from_an_earlier_run(), test_file_that_appears_later() (+5 more)
 
 ### Community 63 - "Crossings"
 Cohesion: 0.18
 Nodes (9): Crossings, count, firstIndex, firstSquares, firstTime, lastIndex, lastSquares, lastTime (+1 more)
 
 ### Community 64 - "PerformanceLog"
-Cohesion: 0.13
-Nodes (7): PerformanceLog::logMemory(), PerformanceLog::start(), PerformanceLog, m_droppedBlocks, m_memoryTimer, m_summaryTimer, public
+Cohesion: 0.11
+Nodes (10): PerformanceLog::logMemory(), PerformanceLog::start(), logFixedSizes(), PerformanceLog, m_droppedBlocks, m_memoryTimer, m_summaryTimer, PerformanceLog::PerformanceLog() (+2 more)
 
 ### Community 65 - "procfs.py"
 Cohesion: 0.15
-Nodes (18): count_open_files(), CpuMeter, Memory, parse_smaps_rollup(), parse_stat(), ProcessGone, _read(), read_memory() (+10 more)
+Nodes (20): count_open_files(), CpuMeter, Memory, parse_smaps_rollup(), parse_stat(), ProcessGone, _read(), read_memory() (+12 more)
 
 ### Community 66 - "Changelog"
-Cohesion: 0.22
-Nodes (9): 1-hour runs (26 and 27 December 2026), Changelog, Conversation log (28 December 2026), Final documents (28 December 2026), Phase 1: architecture and design (23 December 2026), Phase 2a: signal core (24 December 2026), Phase 2b: front panel screen (24 December 2026), Phase 2c: instrumentation (24 December 2026) (+1 more)
+Cohesion: 0.20
+Nodes (10): 1-hour runs (26 and 27 December 2026), Changelog, Conversation log (28 December 2026), Final documents (28 December 2026), One-core run (29 December 2026), Phase 1: architecture and design (23 December 2026), Phase 2a: signal core (24 December 2026), Phase 2b: front panel screen (24 December 2026) (+2 more)
 
 ### Community 67 - "run.py"
 Cohesion: 0.15
 Nodes (5): _signal_name(), _start_logging(), read_available(), find_by_name(), TargetError
 
 ### Community 68 - "WaveformItem"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (7): WaveformItem, m_axisColor, m_channel1Color, m_channel2Color, m_gridColor, m_panel, QML_ELEMENT
 
 ### Community 69 - "ADDED Requirements"
@@ -448,8 +443,8 @@ Cohesion: 0.13
 Nodes (14): panel-settings Specification, Purpose, Requirement: Change reporting, Requirement: Channel and run settings, Requirement: Stepped settings, Requirement: Trigger settings, Requirements, Scenario: Invalid value (+6 more)
 
 ### Community 72 - "test_run.py"
-Cohesion: 0.34
-Nodes (14): test_agrees_with_psutil(), app(), finish(), info(), monitor(), samples(), test_app_ends_by_itself(), test_attach_with_stats_file() (+6 more)
+Cohesion: 0.39
+Nodes (13): app(), finish(), info(), monitor(), samples(), test_app_ends_by_itself(), test_attach_with_stats_file(), test_attached_app_exits() (+5 more)
 
 ### Community 73 - "StatsTest"
 Cohesion: 0.22
@@ -463,44 +458,40 @@ Nodes (13): ADDED Requirements, Purpose, Requirement: Fixed window, Requirement:
 Cohesion: 0.14
 Nodes (13): panel-screen Specification, Purpose, Requirement: Fixed window, Requirement: Frame-rate readout, Requirement: Measurement readouts, Requirement: Touch controls, Requirements, Scenario: Closing a popup (+5 more)
 
-### Community 76 - "measure"
-Cohesion: 0.32
-Nodes (4): logFixedSizes(), usesColumnPairs(), forEachSample(), measure()
+### Community 76 - ".runsInRealTime"
+Cohesion: 0.13
+Nodes (3): StatsPublisher::beginPeriod(), FrontPanel::sendSettings(), SignalPathTest
 
 ### Community 77 - "Format.cpp"
 Cohesion: 0.22
 Nodes (11): ChannelSettings::amplitudeText(), ChannelSettings::frequencyText(), ChannelSettings::voltsPerDivText(), formatPreset(), formatValue(), scale(), Scaled, suffix (+3 more)
 
-### Community 78 - "PlotNode"
+### Community 78 - "LeakInjector"
 Cohesion: 0.15
-Nodes (9): PlotNode, axes, drawnRevision, grid, kGridLines, markerArrow, markerEdge, markerLine (+1 more)
+Nodes (7): LeakInjector, m_elapsed, m_kbPerMinute, m_leaked, m_nextLogMs, m_timer, public
 
 ### Community 79 - "ADDED Requirements"
 Cohesion: 0.12
 Nodes (16): ADDED Requirements, Purpose, Requirement: Log file, Requirement: Memory record, Requirement: Once-per-second summary, Requirement: Settings changes, Requirement: Start-up record, Requirement: Warnings (+8 more)
 
-### Community 80 - "Decisions"
-Cohesion: 0.25
-Nodes (7): 1. Structure, 2. Settings model, 4. Geometry, 5. Readouts, 6. Start-up, 7. Tests, Decisions
+### Community 80 - "FrontPanel.cpp"
+Cohesion: 0.18
+Nodes (5): FrontPanel::onFrameShown(), FrontPanel::onRunningChanged(), FrontPanel::pollResults(), FrontPanel::requestFrame(), FrontPanel
 
 ### Community 81 - "Requirements"
 Cohesion: 0.12
 Nodes (16): logging Specification, Purpose, Requirement: Log file, Requirement: Memory record, Requirement: Once-per-second summary, Requirement: Settings changes, Requirement: Start-up record, Requirement: Warnings (+8 more)
 
 ### Community 82 - "SettingsLog"
-Cohesion: 0.15
-Nodes (9): SettingsLog::logChanges(), describeSettings(), NamedValue, name, value, SettingsLog, m_last, public (+1 more)
-
-### Community 83 - "export"
-Cohesion: 0.29
-Nodes (4): export(), main(), run_hook(), transcripts()
+Cohesion: 0.16
+Nodes (7): SettingsLog::logChanges(), NamedValue, name, value, SettingsLog, m_last, public
 
 ### Community 84 - "Requirements"
 Cohesion: 0.12
 Nodes (15): monitor-report Specification, Purpose, Requirement: Charts and statistics, Requirement: Events, Requirement: Leak verdict, Requirement: Own overhead, Requirement: Report from saved data, Requirements (+7 more)
 
 ### Community 85 - "StatsSample"
-Cohesion: 0.18
+Cohesion: 0.15
 Nodes (9): StatsSample, acquisitionsPerSecond, droppedBlocks, fps, live, renderer, running, sequence (+1 more)
 
 ### Community 86 - "SoakDriver"
@@ -508,7 +499,7 @@ Cohesion: 0.05
 Nodes (29): SoakDriver::schedule(), SoakDriver::start(), SoakSequence::next(), SoakDriver, m_count, m_seed, m_sequence, m_step (+21 more)
 
 ### Community 87 - "fillTrace"
-Cohesion: 0.16
+Cohesion: 0.20
 Nodes (5): fillTrace(), PlotPoint, x, y, voltsToY()
 
 ### Community 88 - "ADDED Requirements"
@@ -559,12 +550,16 @@ Nodes (7): Capabilities, Impact, Modified Capabilities, New Capabilities, Propos
 Cohesion: 0.15
 Nodes (12): 1. Structure, 2. Never blocking on stdout, 3. Stats line, 4. Soak sequence, 5. Leak, 6. Timing, 7. Logger, Context (+4 more)
 
+### Community 101 - "NonBlockingWriter"
+Cohesion: 0.24
+Nodes (6): NonBlockingWriter, m_descriptor, m_isSocket, m_owned, m_rest, QByteArray
+
 ### Community 102 - "ProcessMemory"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (6): parseSmapsRollup(), ProcessMemory, privateDirtyKb, rssKb, ussKb, readProcessMemory()
 
 ### Community 103 - "SignalPath.cpp"
-Cohesion: 0.10
+Cohesion: 0.20
 Nodes (6): SignalPath::SignalPath(), SignalPath::start(), SignalPath::stop(), SignalPath::AcquisitionThread, SignalPath::GeneratorThread, m_generator
 
 ### Community 104 - "ADDED Requirements"
@@ -579,9 +574,9 @@ Nodes (11): monitor-output Specification, Purpose, Requirement: CSV files, Requi
 Cohesion: 0.17
 Nodes (11): ADDED Requirements, Purpose, Requirement: Changes are logged, Requirement: Random changes, Requirement: Repeatable sequence, Scenario: After a stop, Scenario: Different seed, Scenario: Following a run (+3 more)
 
-### Community 108 - ".update"
-Cohesion: 0.40
-Nodes (4): D9. Frame rate means "is the display keeping up", Risks / Trade-offs, 3. Frame flow, 1. Settings
+### Community 108 - "StatsPublisher.cpp"
+Cohesion: 0.27
+Nodes (7): StatsPublisher::publish(), StatsPublisher::start(), formatStats(), LiveTracker::LiveTracker(), oneDecimal(), m_writer, StatsPublisher::StatsPublisher()
 
 ### Community 109 - "machine.py"
 Cohesion: 0.39
@@ -598,10 +593,6 @@ Nodes (9): ADDED Requirements, Purpose, Requirement: Known leak rate, Requiremen
 ### Community 112 - "Requirement: Known leak rate"
 Cohesion: 0.20
 Nodes (9): leak-injection Specification, Purpose, Requirement: Known leak rate, Requirement: Leaked total is logged, Requirements, Scenario: Checking the monitor, Scenario: Default rate, Scenario: Growth is visible outside (+1 more)
-
-### Community 113 - "Diagrams"
-Cohesion: 0.33
-Nodes (6): 1. Components, 2. One displayed frame, 3. Threads and ownership, 4. Acquisition states, 5. One monitor sample, Diagrams
 
 ### Community 114 - "Requirement: Flag values"
 Cohesion: 0.22
@@ -620,8 +611,8 @@ Cohesion: 0.25
 Nodes (7): 1. Logger and options, 2. Measuring, 3. Stats, 4. Soak and leak, 5. Integration checks, Tasks, Workflow follow-up
 
 ### Community 118 - "Tasks"
-Cohesion: 0.33
-Nodes (5): 2. Display, 3. Screen and application, 4. Integration checks, Tasks, Workflow follow-up
+Cohesion: 0.20
+Nodes (9): 1. Project setup, 2. Buffers and hand-offs, 3. Signal generator, 4. Processing, 5. Acquisition, 6. Threads, 7. Integration checks, Tasks (+1 more)
 
 ### Community 119 - "ChannelMeasurement"
 Cohesion: 0.40
@@ -631,10 +622,6 @@ Nodes (5): ChannelMeasurement, frequency, valid, vpp, vrms
 Cohesion: 0.40
 Nodes (4): Claude Code conversations, Format, How they are made, Secrets
 
-### Community 121 - "Design"
-Cohesion: 0.50
-Nodes (3): Design, Goals / Non-Goals, Risks / Trade-offs
-
 ### Community 122 - "Deployment"
 Cohesion: 0.13
 Nodes (15): 1. Build Qt for the target, 2. Build and copy the panel, 3. Run with EGLFS, 4. If the processor has no GPU, 5. Run the monitor on the target, Calculating CPU use, Collecting the monitor's numbers on the target, Deployment (+7 more)
@@ -642,6 +629,10 @@ Nodes (15): 1. Build Qt for the target, 2. Build and copy the panel, 3. Run with
 ### Community 123 - "Diagrams"
 Cohesion: 0.33
 Nodes (6): 1. Components, 2. One displayed frame, 3. Threads and ownership, 4. Acquisition states, 5. One monitor sample, Diagrams
+
+### Community 124 - "LiveTracker"
+Cohesion: 0.29
+Nodes (4): LiveTracker::endPeriod(), LiveTracker, m_live, public
 
 ### Community 133 - "Proposal"
 Cohesion: 0.25
@@ -652,27 +643,27 @@ Cohesion: 0.29
 Nodes (6): 1. Core, 2. Run, 3. Report, 4. Integration checks, Tasks, Workflow follow-up
 
 ### Community 139 - "RecordView"
-Cohesion: 0.32
+Cohesion: 0.24
 Nodes (5): RecordView, first, firstSize, second, secondSize
 
 ## Knowledge Gaps
 - **290 isolated node(s):** `frequency`, `vpp`, `vrms`, `m_channels`, `m_frameRate` (+285 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1135 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Acquisition` connect `Acquisition` to `SignalPath`, `Bench`, `ChannelBuffers`, `AcquisitionSettings`, `Acquisition.cpp`, `Decisions`, `RecordProcessor`, `Decisions`, `Record`, `Proposal`, `Changelog`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+- **Why does `Acquisition` connect `Acquisition` to `SignalPath`, `Bench`, `ChannelBuffers`, `AcquisitionSettings`, `Acquisition.cpp`, `Decisions`, `RecordProcessor`, `Decisions`, `Record`, `Proposal`, `Changelog`, `Tasks`?**
+  _High betweenness centrality (0.146) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `SettingsModel` (e.g. with `.apply()` and `FrontPanel::sendSettings()`) actually correct?**
   _`SettingsModel` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `frequency`, `vpp`, `vrms` to the rest of the system?**
   _290 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Readouts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08735632183908046 - nodes in this community are weakly interconnected._
-- **Why does `SignalPath` connect `SignalPath` to `DisplayFrame`, `Acquisition`, `ChannelBuffers`, `AcquisitionSettings`, `FrontPanel`, `LatestValue`, `main.cpp`, `StageTimer`, `RecordProcessor`, `FrameCounter`, `StatsPublisher`, `PerformanceLog`, `SignalPath.cpp`?**
-  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+  _Cohesion score 0.09971509971509972 - nodes in this community are weakly interconnected._
+- **Why does `SignalPath` connect `SignalPath` to `Acquisition`, `ChannelBuffers`, `AcquisitionSettings`, `FrontPanel`, `LatestValue`, `main.cpp`, `StageTimer`, `RecordProcessor`, `StatsPublisher`, `PerformanceLog`, `.runsInRealTime`, `FrontPanel.cpp`, `SignalPath.cpp`, `StatsPublisher.cpp`, `SignalPath.h`?**
+  _High betweenness centrality (0.127) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `SignalPath` (e.g. with `FrontPanel::start()` and `.neverStarted()`) actually correct?**
   _`SignalPath` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Candidate Tasks — Real-Time Oscilloscope Front Panel with CPU & Memory Monitor` be split into smaller, more focused modules?**
