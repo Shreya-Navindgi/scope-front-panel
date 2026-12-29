@@ -6,8 +6,10 @@ A real-time front panel for a simulated 2-channel oscilloscope, designed for a s
 
 - [Architecture](docs/ARCHITECTURE.md): components, threads, memory budget and data rates
 - [Diagrams](docs/DIAGRAMS.md)
-- [Deployment](docs/DEPLOYMENT.md): collecting the monitor's numbers on the target
-- [Performance](docs/PERFORMANCE.md): results of the 1-hour runs
+- [Deployment](docs/DEPLOYMENT.md): plan for the target with EGLFS, without a GPU, and with the monitor (untested)
+- [Performance](docs/PERFORMANCE.md): results of the 1-hour runs, the leak limit, and fit on the target
+- [Logs](docs/LOGS.md): log excerpts with explanations
+- [Changelog](docs/CHANGELOG.md): what was built and changed in each phase
 - [1-hour normal run](runs/run1-normal/): PASS, memory growth of 2.1 KB/min
 - [1-hour leak run](runs/run2-leak/): FAIL as intended, 52.6 KB/min measured with 50 injected
 - [Conversations](convo/): how this project was built with Claude Code

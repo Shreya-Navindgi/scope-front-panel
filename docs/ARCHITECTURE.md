@@ -324,6 +324,7 @@ Two earlier assumptions have been checked on the development PC:
 
 - **Target CPU use is unproven.** The estimate depends mostly on rendering cost, and a PC core is far faster than a Cortex-A8.
 - **WSLg is not the target.** Its GPU differs, and EGLFS is not exercised. Frame pacing depends on the platform plugin: with `wayland`, the default here, the panel runs at 60 fps, but `xcb` does not wait for vsync and runs at 70 to 130 fps. If `GALLIUM_DRIVER=d3d12` is not set, rendering falls back to software (`llvmpipe`), so soak runs set it explicitly and count only if the logged renderer is D3D12.
+- **The waveform needs OpenGL.** With Qt's software renderer the controls and readouts appear, but the plot stays empty. See [DEPLOYMENT.md](DEPLOYMENT.md#4-if-the-processor-has-no-gpu).
 - **Slow timebases update slowly:** up to 1 s per record at 100 ms/div. Roll mode is out of scope.
 - **Signals between records are not shown.** Only captured records reach the screen.
 - **Noise can make the frequency readout too high.** On a noisy sine, extra crossings may be counted: 1.446 kHz was seen on a 1 kHz sine. The ±1% requirement applies only to clean signals.

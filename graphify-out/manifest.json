@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE.md": {
-    "mtime": 1798370102.7862568,
-    "seen": 1798370123.9101515,
-    "ast_hash": "2d95d0e88bb57cb065e6f8974f9756ae",
+    "mtime": 1798475364.996148,
+    "seen": 1798475406.269203,
+    "ast_hash": "58ae892fdb2802291c3950ba3d15d73e",
     "semantic_hash": ""
   },
   "docs/DIAGRAMS.md": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798469267.7334826,
-    "seen": 1798469291.5540118,
-    "ast_hash": "e8969d4963d1c9fd6fc0d9879b2789bc",
+    "mtime": 1798475364.9706328,
+    "seen": 1798475406.2692,
+    "ast_hash": "734e9013472a8c56a87d032d0e74b798",
     "semantic_hash": ""
   },
   "app/CMakeLists.txt": {
@@ -852,9 +852,9 @@
     "semantic_hash": ""
   },
   "docs/DEPLOYMENT.md": {
-    "mtime": 1798100003.3119595,
-    "seen": 1798100757.1867042,
-    "ast_hash": "dff26a18b321618377fae62eb6a693c0",
+    "mtime": 1798475319.9507718,
+    "seen": 1798475406.2692049,
+    "ast_hash": "157b9e282693c109aa9579c790e62475",
     "semantic_hash": ""
   },
   "monitor/requirements.txt": {
@@ -1122,9 +1122,9 @@
     "semantic_hash": ""
   },
   "docs/PERFORMANCE.md": {
-    "mtime": 1798370140.2886028,
-    "seen": 1798370160.7379704,
-    "ast_hash": "0e2d1581b4aeb623fae8f4057d36dcf6",
+    "mtime": 1798475383.616094,
+    "seen": 1798475406.2692072,
+    "ast_hash": "00cafd4863f3e9237138d036ad014968",
     "semantic_hash": ""
   },
   "tools/convo_log.py": {
@@ -1137,6 +1137,18 @@
     "mtime": 1798471600.4214509,
     "seen": 1798471620.3113546,
     "ast_hash": "5915335fdc1947d33d619681bc94777d",
+    "semantic_hash": ""
+  },
+  "docs/CHANGELOG.md": {
+    "mtime": 1798475283.0835774,
+    "seen": 1798475406.269204,
+    "ast_hash": "997263d7ab174c6b481e6e9c35849f65",
+    "semantic_hash": ""
+  },
+  "docs/LOGS.md": {
+    "mtime": 1798475320.057962,
+    "seen": 1798475406.2692063,
+    "ast_hash": "5d972dc233bd27713ce6c47d2f086d73",
     "semantic_hash": ""
   }
 }
