@@ -11,7 +11,7 @@ Results of three 1-hour runs of the front panel on the development PC, recorded 
 | Lowest frame rate in a live second | 57.0 fps | 55.2 fps | 53.8 fps |
 | Dropped sample blocks | 0 | 0 | 0 |
 | Monitor samples: taken / late / missed | 3,600 / 0 / 0 | 3,600 / 0 / 0 | 3,600 / 0 / 0 |
-| Data | [folder](../runs/run1-normal/), [charts](../runs/run1-normal/charts.png) | [folder](../runs/run2-leak/), [charts](../runs/run2-leak/charts.png) | [folder](../runs/run3-one-core/), [charts](../runs/run3-one-core/charts.png) |
+| Data | [folder](../runs/run1-normal/), [charts](../runs/run1-normal/charts.png) | [folder](../runs/run2-leak/), [charts](../runs/run2-leak/charts.png) | [folder](../runs/run3-single-core/), [charts](../runs/run3-single-core/charts.png) |
 
 These are PC results. They do not show how much CPU the Cortex-A8 target will need ([limitations](ARCHITECTURE.md#10-limitations)).
 
@@ -26,7 +26,7 @@ These are PC results. They do not show how much CPU the Cortex-A8 target will ne
 - **Window frame off:** `QT_WAYLAND_DISABLE_WINDOWDECORATION=1` avoids a one-time 1.6 MB memory step from Qt's window frame, which could cause a false FAIL.
 - **One core in run 3:** `taskset -c 0` keeps all threads of the panel on core 0. The core was not reserved for the panel, and the monitor and other programs could use any core.
 
-The [README](../README.md#run) has the commands. Each run folder has the exact one in `command.txt`.
+The [README](../README.md#run) has the commands. Each run folder has the exact one in `command.txt`. Run 3 was recorded as `run3-one-core` and its folder renamed afterwards, so its files show the old name.
 
 ## Memory
 
@@ -57,7 +57,7 @@ The values at 0:00 were taken before the panel had loaded, so the comparison tha
 
 *Run 2. The same steps appear, on a line that climbs steadily.*
 
-![CPU, threads, memory and frame rate of run 3 over one hour](../runs/run3-one-core/charts.png)
+![CPU, threads, memory and frame rate of run 3 over one hour](../runs/run3-single-core/charts.png)
 
 *Run 3. The step at 12:22 causes about half of the measured growth.*
 

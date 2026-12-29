@@ -12,7 +12,7 @@ A real-time front panel for a simulated 2-channel oscilloscope, designed for a s
 - [Changelog](docs/CHANGELOG.md): what was built and changed in each phase
 - [1-hour normal run](runs/run1-normal/): PASS, memory growth of 2.1 KB/min
 - [1-hour leak run](runs/run2-leak/): FAIL as intended, 52.6 KB/min measured with 50 injected
-- [1-hour run on one core](runs/run3-one-core/): PASS, memory growth of 4.7 KB/min, at least 53.8 fps
+- [1-hour run on one core](runs/run3-single-core/): PASS, memory growth of 4.7 KB/min, at least 53.8 fps
 - [Conversations](convo/): how this project was built with Claude Code
 - [Trial run](runs/trial-10min/): 10 minutes with a leak injected on purpose
 - [Check run](runs/no-leak-20min/): 20 minutes without a leak
@@ -201,12 +201,12 @@ monitor --duration 60m --interval 1s --out runs/run2-leak/ -- \
     env GALLIUM_DRIVER=d3d12 QT_WAYLAND_DISABLE_WINDOWDECORATION=1 \
     ~/build/scope/app/scope-panel --soak --seed 42 --inject-leak 50 --log runs/run2-leak/app.log
 
-monitor --duration 60m --interval 1s --out runs/run3-one-core/ -- \
+monitor --duration 60m --interval 1s --out runs/run3-single-core/ -- \
     env GALLIUM_DRIVER=d3d12 QT_WAYLAND_DISABLE_WINDOWDECORATION=1 taskset -c 0 \
-    ~/build/scope/app/scope-panel --soak --seed 42 --log runs/run3-one-core/app.log
+    ~/build/scope/app/scope-panel --soak --seed 42 --log runs/run3-single-core/app.log
 ```
 
-In the third command, `taskset -c 0` keeps the panel on one CPU core, as on the target.
+In the third command, `taskset -c 0` keeps the panel on one CPU core, as on the target. That run was recorded in a folder named `run3-one-core` and renamed afterwards, so its own files still show the old name.
 
 `QT_WAYLAND_DISABLE_WINDOWDECORATION=1` turns off Qt's window frame, which can add a one-time 1.6 MB memory step and cause a false FAIL ([details](docs/ARCHITECTURE.md#10-limitations)).
 

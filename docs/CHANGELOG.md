@@ -125,8 +125,12 @@ The review accepted the phase without further changes.
 
 **Added**
 
-- [Run 3](../runs/run3-one-core/), with the panel tied to one CPU core: PASS, +4.7 KB/min, at least 53.8 fps in every live second, no dropped blocks
+- [Run 3](../runs/run3-single-core/), with the panel tied to one CPU core: PASS, +4.7 KB/min, at least 53.8 fps in every live second, no dropped blocks
 - Its results in [PERFORMANCE.md](PERFORMANCE.md), in place of the note that this run was missing
+
+**Renamed**
+
+- The folder of run 3, from `run3-one-core` to `run3-single-core`, to match the task. The recorded files inside are unchanged and show the old name.
 
 **Changed because of its results**
 
